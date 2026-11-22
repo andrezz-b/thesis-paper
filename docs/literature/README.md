@@ -27,9 +27,11 @@ curated overview of related work by theme stays in [`../related-work.md`](../rel
 | [GRISP: Guided Recurrent IRI Selection over SPARQL Skeletons](walter2026grisp.md) (Walter et al., 2026) | low | full | [AG-01](../questions/AG-01-own-agent-vs-grasp.md), [LIT-03](../questions/LIT-03-kgqa-metrics.md), [EV-02](../questions/EV-02-baselines.md), [AG-02](../questions/AG-02-tool-set.md) | kgqa, fine-tuning, wikidata | 2026-11-15 |
 | [Seeing and Knowing in the Wild: Open-domain Visual Entity Recognition with Large-scale Knowledge Graphs via Contrastive Learning](zhou2025seeing.md) (Zhou et al., 2026) | low | full | [LIT-01](../questions/LIT-01-existing-image-sparql-benchmarks.md), [IX-03](../questions/IX-03-embedding-models.md), [IX-04](../questions/IX-04-index-payload.md), [AG-02](../questions/AG-02-tool-set.md) | visual-entity-recognition, kg-embeddings | 2026-11-13 |
 
-## In progress (0)
+## In progress (1)
 
-_Nothing in progress._
+| Paper | Status | Added |
+| --- | --- | --- |
+| [WikiVQABench: A Knowledge-Grounded Visual Question Answering Benchmark from Wikipedia and Wikidata](shbita2026wikivqabench.md) (Shbita et al., 2026) | queued | 2026-11-22 |
 
 ## Reading queue (36)
 
