@@ -13,14 +13,14 @@ See [`../THESIS.md`](../THESIS.md) for the overall description and
 - Order: phase (`dataset` first, it has a deadline), then priority, then how many
   questions it unblocks transitively. The *Unblocks* column lists direct dependents.
 
-**39 questions:** 15 open, 23 researching, 1 decided, 0 dropped.
+**39 questions:** 14 open, 24 researching, 1 decided, 0 dropped.
 
 ## Ready now
 
 | ID | Question | Phase | Priority | Status | Unblocks |
 | --- | --- | --- | --- | --- | --- |
 | [LIT-02](LIT-02-question-type-taxonomy.md) | What question-type taxonomy and terminology does the literature use? | dataset | high | researching | [DS-01](DS-01-question-types.md) |
-| [DS-02](DS-02-wikidata-subset.md) | Which part of Wikidata is well connected enough to build the dataset on? | dataset | high | open | [DS-03](DS-03-hop-depth.md), [DS-09](DS-09-generation-pipeline.md), [IX-01](IX-01-distractor-strategy.md) |
+| [DS-02](DS-02-wikidata-subset.md) | Which part of Wikidata is well connected enough to build the dataset on? | dataset | high | researching | [DS-03](DS-03-hop-depth.md), [DS-09](DS-09-generation-pipeline.md), [IX-01](IX-01-distractor-strategy.md) |
 | [AG-04](AG-04-gemma-hpc.md) | Which CampusAI models and setup are used, and what do they support? | dataset | high | researching | [AG-05](AG-05-experiment-configurations.md) |
 | [LIT-03](LIT-03-kgqa-metrics.md) | Which evaluation metrics does the KGQA literature use, and how are they computed? | dataset | high | researching | [DS-08](DS-08-gold-answers.md), [EV-01](EV-01-metrics.md) |
 | [DS-04](DS-04-endpoint-snapshot.md) | Which Wikidata endpoint and snapshot should be used (WDQS, QLever, dump)? | dataset | high | researching | [DS-08](DS-08-gold-answers.md) |
@@ -93,7 +93,7 @@ See [`../THESIS.md`](../THESIS.md) for the overall description and
 | ID | Question | Status | Phase | Priority | Depends on | Informs |
 | --- | --- | --- | --- | --- | --- | --- |
 | [DS-01](DS-01-question-types.md) | Which question types will the dataset contain? | open | dataset | high | [LIT-02](LIT-02-question-type-taxonomy.md) | [DS-02](DS-02-wikidata-subset.md), [DS-03](DS-03-hop-depth.md), [DS-06](DS-06-multi-image-questions.md), [DS-09](DS-09-generation-pipeline.md), [DS-11](DS-11-split-proportions.md), [RP-03](RP-03-dataset-format.md) |
-| [DS-02](DS-02-wikidata-subset.md) | Which part of Wikidata is well connected enough to build the dataset on? | open | dataset | high | – | [DS-03](DS-03-hop-depth.md), [DS-09](DS-09-generation-pipeline.md), [IX-01](IX-01-distractor-strategy.md) |
+| [DS-02](DS-02-wikidata-subset.md) | Which part of Wikidata is well connected enough to build the dataset on? | researching | dataset | high | – | [DS-03](DS-03-hop-depth.md), [DS-09](DS-09-generation-pipeline.md), [IX-01](IX-01-distractor-strategy.md) |
 | [DS-03](DS-03-hop-depth.md) | What is the maximum number of hops in a question? | open | dataset | medium | [DS-01](DS-01-question-types.md), [DS-02](DS-02-wikidata-subset.md) | – |
 | [DS-04](DS-04-endpoint-snapshot.md) | Which Wikidata endpoint and snapshot should be used (WDQS, QLever, dump)? | researching | dataset | high | – | [DS-02](DS-02-wikidata-subset.md), [DS-08](DS-08-gold-answers.md), [AG-02](AG-02-tool-set.md) |
 | [DS-05](DS-05-image-role.md) | What role does the image play; is it always the single subject entity? | researching | dataset | medium | – | [DS-01](DS-01-question-types.md), [DS-06](DS-06-multi-image-questions.md), [DS-07](DS-07-related-entity-images.md) |

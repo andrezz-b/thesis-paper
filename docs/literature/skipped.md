@@ -59,3 +59,10 @@ Rows are added by the `paper-review` skill after the user confirms.
 | arXiv:2303.05499 | Grounding DINO: Marrying DINO with Grounded Pre-Training for Open-Set Object Detection | 2026-11-21 | Only the grounder used by LLM-RA; cite as a tool if needed, no review required |
 | DOI:10.1109/TCSVT.2025.3527032 | Efficient Multimodal Selection for Retrieval in Knowledge-Based Visual Question Answering | 2026-11-21 | Filters retrieved knowledge items; far from the thesis design |
 | arXiv:2611.25680 | Beyond Entity Recognition: Vision-Centric Knowledge Visual Question Answering | 2026-11-21 | Weak lead (abstract only, ID unverified); skipped on the user's call |
+| arXiv:2206.01718 | A-OKVQA: A Benchmark for Visual Question Answering using World Knowledge | 2026-11-28 | Mostly common-sense knowledge with multiple choice, not Wikidata; same group as OK-VQA |
+| S2:90ee66f16d9f734edac0327f14b903cd2ec9141a | Multilingual Wikidata-Based Assessment of Knowledge in Large Language Models | 2026-11-28 | Probes LLM knowledge from Wikidata; no images or benchmark link (title only, not read) |
+| S2:4c4108c0262bd00c6bdd02fe873e1523e83e6383 | Multilingual Wikidata-Based Assessment of Knowledge in Large Language Models (second S2 entry) | 2026-11-28 | Duplicate S2 entry of the paper above |
+| DOI:10.1109/TMM.2026.3689433 | RGS: A Unified Representation-Generation-Selection Framework for Knowledge-Based Visual Question Answering | 2026-11-28 | Trained retrieval and answer-selection method; no Wikidata, SPARQL or agent link; the thesis does not train models ([D-008](../decisions.md#d-008)) |
+| arXiv:2611.18637 | ReVision | 2026-11-28 | Tool-augmented reasoning VQA on general benchmarks; no Wikidata or SPARQL link (title as given by the scout) |
+| arXiv:2610.17079 | Rethinking LLM-Guided VQA | 2026-11-28 | Knowledge injection into a frozen VLM, no graph queries (title as given by the scout) |
+| arXiv:2610.33511 | Towards a Learnable Retriever for Textual GraphQA | 2026-11-28 | Text graph QA without Wikidata or images; trained retriever ([D-008](../decisions.md#d-008)) |

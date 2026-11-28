@@ -12,7 +12,7 @@ Markers used below:
 - **[Open: ID]**: an open question; see the file in [`questions/`](questions/README.md).
 - **[Stretch]**: only if time allows.
 
-_Last reviewed: 2026-11-21._
+_Last reviewed: 2026-11-28._
 
 ## TL;DR
 
@@ -57,7 +57,7 @@ it.
   difficulty, with H1–H3) is in the project plan, awaiting supervisor feedback
   [Tentative; Open: [FR-01](questions/FR-01-research-questions.md)]. The dataset is a contribution, not a research
   question [Tentative, [D-017](decisions.md#d-017)].
-- Positioning against the closest work (M³-VQA, ReasonVQA, KVQA, InfoSeek, ...):
+- Positioning against the closest work (M³-VQA, ReasonVQA, WikiVQABench, KVQA, InfoSeek, ...):
   [Open: [LIT-01](questions/LIT-01-existing-image-sparql-benchmarks.md)]. See [`related-work.md`](related-work.md).
 
 ## Scope
