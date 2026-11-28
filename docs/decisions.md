@@ -184,7 +184,7 @@ files).
 
 ## <a id="d-017"></a>D-017 (2026-10-30): The dataset is a contribution, not a research question
 
-- **Status:** tentative
+- **Status:** decided (confirmed by the user 2026-11-28, with [D-020](#d-020))
 - **Decision:** The evaluation dataset is presented as a contribution of the thesis.
   The research questions are only about the agent (RQ1 agent, RQ2 grounding, RQ3
   difficulty; see [FR-01](questions/FR-01-research-questions.md)). The dataset construction has no hypothesis.
@@ -214,3 +214,16 @@ files).
   flagship chat model and Gemma 4 E4B only as the image-input model, so "Gemma, about
   29B" from [D-010](#d-010) does not match. Tentative until the model choice is made.
 - **Related:** [D-010](#d-010), [AG-04](questions/AG-04-gemma-hpc.md), [AG-05](questions/AG-05-experiment-configurations.md)
+
+## <a id="d-020"></a>D-020 (2026-11-28): The benchmark gap exists and the dataset is a valid contribution
+
+- **Status:** decided
+- **Decision:** No existing benchmark provides image + question + executable gold SPARQL
+  over Wikidata together with a shared image index with distractors and agentic
+  evaluation. The dataset is therefore a valid contribution of the thesis.
+- **Rationale:** Evidence from the reviewed benchmarks (M³-VQA, ReasonVQA, WikiVQABench,
+  KVQA, InfoSeek, Encyclopedic-VQA, OVEN, RETINA and others, see [LIT-01](questions/LIT-01-existing-image-sparql-benchmarks.md)) and a
+  discussion with the supervisor (reported by the user, 2026-11-28). This confirms the
+  "contribution" part of [D-017](#d-017); whether the dataset also gets research questions or
+  hypotheses stays as in [D-017](#d-017) (tentative, see [FR-01](questions/FR-01-research-questions.md)).
+- **Related:** [LIT-01](questions/LIT-01-existing-image-sparql-benchmarks.md), [D-002](#d-002), [D-017](#d-017), [FR-01](questions/FR-01-research-questions.md)

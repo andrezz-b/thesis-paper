@@ -21,7 +21,7 @@ question) over Wikidata by generating SPARQL with an agentic, ReAct-style LLM**.
 question refers to the entity in the image without naming it ("In which year was this
 phone's manufacturer founded?"). The agent must first identify the entity, e.g. by
 searching a vector index of entity images, and then write and execute the query.
-Because no suitable evaluation data seems to exist [Open: [LIT-01](questions/LIT-01-existing-image-sparql-benchmarks.md)], the first part of
+Because no suitable evaluation data exists [Decided, [D-020](decisions.md#d-020)], the first part of
 the thesis builds an evaluation dataset of (image, question, gold SPARQL) items plus a
 shared image index with distractors. The second part builds and evaluates an agent on
 it.
@@ -55,12 +55,14 @@ it.
   is built first because evaluation data is needed [Decided, [D-002](decisions.md#d-002)].
 - Research questions and hypotheses: a draft (RQ1 agent, RQ2 grounding, RQ3
   difficulty, with H1–H3) is in the project plan, awaiting supervisor feedback
-  [Tentative; Open: [FR-01](questions/FR-01-research-questions.md)]. The dataset is a contribution, not a research
-  question [Tentative, [D-017](decisions.md#d-017)]. H2 (index vs. own vision by entity popularity) is
+  [Tentative; Open: [FR-01](questions/FR-01-research-questions.md)]. The dataset is a contribution [Decided, [D-020](decisions.md#d-020)], not a research
+  question [Decided, [D-017](decisions.md#d-017)]. H2 (index vs. own vision by entity popularity) is
   about grounding accuracy, following OVEN; InfoSeek's opposite result for answer
   accuracy is a caveat [Tentative; Open: [FR-01](questions/FR-01-research-questions.md)].
 - Positioning against the closest work (M³-VQA, ReasonVQA, WikiVQABench, KVQA, InfoSeek, ...):
-  [Open: [LIT-01](questions/LIT-01-existing-image-sparql-benchmarks.md)]. See [`related-work.md`](related-work.md).
+  the gap (image + question + executable gold SPARQL + shared image index with
+  distractors + agentic evaluation) exists and the dataset is a valid contribution
+  [Decided, [D-020](decisions.md#d-020)]. See [`related-work.md`](related-work.md).
 
 ## Scope
 
