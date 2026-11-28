@@ -13,7 +13,7 @@ See [`../THESIS.md`](../THESIS.md) for the overall description and
 - Order: phase (`dataset` first, it has a deadline), then priority, then how many
   questions it unblocks transitively. The *Unblocks* column lists direct dependents.
 
-**39 questions:** 14 open, 23 researching, 2 decided, 0 dropped.
+**39 questions:** 13 open, 23 researching, 2 decided, 1 dropped.
 
 ## Ready now
 
@@ -50,7 +50,6 @@ See [`../THESIS.md`](../THESIS.md) for the overall description and
 | [IX-02](IX-02-distractor-count.md) | How many distractors should the index contain? | dataset | medium | [IX-01](IX-01-distractor-strategy.md) |
 | [RP-03](RP-03-dataset-format.md) | What is the dataset record format? | dataset | medium | [DS-01](DS-01-question-types.md), [DS-08](DS-08-gold-answers.md) |
 | [RP-04](RP-04-repo-structure.md) | How is the new dataset repository structured? | dataset | medium | [DS-09](DS-09-generation-pipeline.md), [RP-02](RP-02-languages.md) |
-| [DS-06](DS-06-multi-image-questions.md) | How would multi-image questions work (stretch goal)? | dataset | low | [DS-01](DS-01-question-types.md), [DS-05](DS-05-image-role.md) |
 | [DS-07](DS-07-related-entity-images.md) | Can the image show an entity other than the subject of the question? | dataset | low | [DS-05](DS-05-image-role.md) |
 | [DS-11](DS-11-split-proportions.md) | How is the dataset split into dev and test? | dataset | low | [DS-01](DS-01-question-types.md) |
 | [RP-05](RP-05-multiple-embedding-models.md) | How does the repository support several embedding models? | dataset | low | [IX-03](IX-03-embedding-models.md) |
@@ -66,6 +65,7 @@ See [`../THESIS.md`](../THESIS.md) for the overall description and
 
 | ID | Question | Status |
 | --- | --- | --- |
+| [DS-06](DS-06-multi-image-questions.md) | How would multi-image questions work (dropped)? | dropped |
 | [FR-02](FR-02-thesis-title.md) | What is the thesis title? | decided |
 | [LIT-01](LIT-01-existing-image-sparql-benchmarks.md) | Does a benchmark with image + question + gold SPARQL already exist? | decided |
 
@@ -97,7 +97,7 @@ See [`../THESIS.md`](../THESIS.md) for the overall description and
 | [DS-03](DS-03-hop-depth.md) | What is the maximum number of hops in a question? | open | dataset | medium | [DS-01](DS-01-question-types.md), [DS-02](DS-02-wikidata-subset.md) | – |
 | [DS-04](DS-04-endpoint-snapshot.md) | Which Wikidata endpoint and snapshot should be used (WDQS, QLever, dump)? | researching | dataset | high | – | [DS-02](DS-02-wikidata-subset.md), [DS-08](DS-08-gold-answers.md), [AG-02](AG-02-tool-set.md) |
 | [DS-05](DS-05-image-role.md) | What role does the image play; is it always the single subject entity? | researching | dataset | medium | – | [DS-01](DS-01-question-types.md), [DS-06](DS-06-multi-image-questions.md), [DS-07](DS-07-related-entity-images.md) |
-| [DS-06](DS-06-multi-image-questions.md) | How would multi-image questions work (stretch goal)? | open | dataset | low | [DS-01](DS-01-question-types.md), [DS-05](DS-05-image-role.md) | – |
+| [DS-06](DS-06-multi-image-questions.md) | How would multi-image questions work (dropped)? | dropped | dataset | low | [DS-01](DS-01-question-types.md), [DS-05](DS-05-image-role.md) | – |
 | [DS-07](DS-07-related-entity-images.md) | Can the image show an entity other than the subject of the question? | researching | dataset | low | [DS-05](DS-05-image-role.md) | – |
 | [DS-08](DS-08-gold-answers.md) | How are gold queries and gold answers defined, frozen and verified? | researching | dataset | high | [LIT-03](LIT-03-kgqa-metrics.md), [DS-04](DS-04-endpoint-snapshot.md) | [RP-03](RP-03-dataset-format.md), [EV-01](EV-01-metrics.md) |
 | [DS-09](DS-09-generation-pipeline.md) | How are question ideas collected and curated into items? | researching | dataset | high | [DS-01](DS-01-question-types.md), [DS-02](DS-02-wikidata-subset.md) | [DS-10](DS-10-dataset-size.md), [RP-04](RP-04-repo-structure.md) |
@@ -169,7 +169,7 @@ flowchart LR
     DS_03["DS-03: What is the maximum number of hops in a question?"]
     DS_04["DS-04: Which Wikidata endpoint and snapshot should be used (WDQS, QLever, dump)?"]
     DS_05["DS-05: What role does the image play; is it always the single subject entity?"]
-    DS_06["DS-06: How would multi-image questions work (stretch goal)?"]
+    DS_06["DS-06: How would multi-image questions work (dropped)?"]
     DS_07["DS-07: Can the image show an entity other than the subject of the question?"]
     DS_08["DS-08: How are gold queries and gold answers defined, frozen and verified?"]
     DS_09["DS-09: How are question ideas collected and curated into items?"]
@@ -293,7 +293,7 @@ flowchart LR
   classDef resolved fill:#c8e6c9,stroke:#2e7d32,color:#000
   classDef ready fill:#fff59d,stroke:#f9a825,color:#000
   classDef blocked fill:#e0e0e0,stroke:#757575,color:#000
-  class FR_02,LIT_01 resolved
+  class DS_06,FR_02,LIT_01 resolved
   class LIT_02,DS_02,AG_04,LIT_03,DS_04,RP_01,RP_02,DS_13,DS_05,FR_01,DS_12,LIT_04,LIT_05,IX_03,IX_04,AG_01 ready
-  class DS_01,DS_09,DS_08,IX_01,DS_10,DS_03,DS_14,IX_02,RP_03,RP_04,DS_06,DS_07,DS_11,RP_05,RP_06,AG_02,AG_05,EV_01,EV_02,AG_03,EV_03 blocked
+  class DS_01,DS_09,DS_08,IX_01,DS_10,DS_03,DS_14,IX_02,RP_03,RP_04,DS_07,DS_11,RP_05,RP_06,AG_02,AG_05,EV_01,EV_02,AG_03,EV_03 blocked
 ```

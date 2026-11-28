@@ -88,7 +88,7 @@ files).
 
 ## <a id="d-009"></a>D-009 (2026-10-29): Multi-image questions are a stretch goal
 
-- **Status:** decided
+- **Status:** superseded by [D-021](#d-021)
 - **Decision:** Questions with several images are only attempted if time allows.
 - **Rationale:** Pessimistic planning; the single-image dataset comes first.
 - **Related:** [DS-06](questions/DS-06-multi-image-questions.md)
@@ -227,3 +227,15 @@ files).
   "contribution" part of [D-017](#d-017); whether the dataset also gets research questions or
   hypotheses stays as in [D-017](#d-017) (tentative, see [FR-01](questions/FR-01-research-questions.md)).
 - **Related:** [LIT-01](questions/LIT-01-existing-image-sparql-benchmarks.md), [D-002](#d-002), [D-017](#d-017), [FR-01](questions/FR-01-research-questions.md)
+
+## <a id="d-021"></a>D-021 (2026-11-28): Multi-image questions are no longer a stretch goal
+
+- **Status:** decided
+- **Decision:** Questions with several images are removed from the scope, including
+  as a stretch goal. They remain only as a low-priority note on question types
+  ([DS-01](questions/DS-01-question-types.md)): a possible extension for comparison questions, not planned. All questions
+  have a single image. The "dropped first if the schedule slips" rule of [D-015](#d-015) no
+  longer applies; the buffer (including Easter) is the only fallback.
+- **Rationale:** The user judges it not viable in the time available, and no
+  literature read so far uses multi-image questions. Supersedes [D-009](#d-009).
+- **Related:** [D-009](#d-009), [D-015](#d-015), [DS-01](questions/DS-01-question-types.md), [DS-06](questions/DS-06-multi-image-questions.md)

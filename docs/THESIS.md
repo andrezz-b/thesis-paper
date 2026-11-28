@@ -41,7 +41,7 @@ it.
 - Current phase: preparation. Research for the dataset is starting.
 - Capacity: the user works a part-time job 3 days per week (can be reduced to 2);
   reduced pace 2026-12-23 to 2027-01-01; the final buffer includes Easter
-  (2027-03-25 to 2027-03-29). If the schedule slips, the stretch goal is dropped first.
+  (2027-03-25 to 2027-03-29).
   Full schedule: `plan/gantt.tex`.
 - Title [Decided, [D-018](decisions.md#d-018)]:
   - English: Multimodal Knowledge Graph Question Answering using an Agentic/ReAct Framework
@@ -80,14 +80,10 @@ Out of scope:
 - Training or fine-tuning models; there is no train split [Decided, [D-008](decisions.md#d-008)].
 - Paid model APIs [Decided, [D-010](decisions.md#d-010)].
 
-Stretch goals:
-
-- Questions with several images [Stretch, [D-009](decisions.md#d-009), [DS-06](questions/DS-06-multi-image-questions.md)].
-
 ## Task definition
 
-- **Input:** a question in natural language plus an image (multiple images:
-  [Stretch]).
+- **Input:** a question in natural language plus a single image (multi-image
+  questions were dropped, [D-021](decisions.md#d-021)).
 - **Output:** a SPARQL query over Wikidata. Its result is the answer.
 - The question never names the depicted entity [Decided, [D-004](decisions.md#d-004)].
 - The image mostly shows one entity, which is the subject of the question

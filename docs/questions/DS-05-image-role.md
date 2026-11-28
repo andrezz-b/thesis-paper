@@ -24,7 +24,7 @@ Defines the visual axis of the dataset and what the image tool has to support.
   question. To be verified and explored.
 - Other roles:
   - the image shows a related entity rather than the subject ([DS-07](DS-07-related-entity-images.md));
-  - several images or entities ([DS-06](DS-06-multi-image-questions.md), stretch goal);
+  - several images (dropped, [DS-06](DS-06-multi-image-questions.md), [D-021](../decisions.md#d-021)) or several entities in one image;
   - the answer depends on visual attributes (colour, count, text in the image). This
     has not been discussed yet.
 - 2026-11-04 (supervisor meeting, user's notes): idea that the image could be more
@@ -32,7 +32,7 @@ Defines the visual axis of the dataset and what the image tool has to support.
   holding in their right hand?". Exploratory, not a decision; the current
   assumption stays. It is a possible difficulty axis ([DS-13](DS-13-difficulty-levels.md)); visual knowledge
   graph papers may help ([LIT-05](LIT-05-visual-knowledge-graphs.md)).
-- 2026-11-07: M3-VQA has images with several visual entities (paper §3, Table 2), the same idea as the multi-entity direction above. Stretch, not committed. Source: [M3-VQA note](../literature/ma2026m3.md).
+- 2026-11-07: M3-VQA has images with several visual entities (paper §3, Table 2), the same idea as the multi-entity direction above. Not committed. Source: [M3-VQA note](../literature/ma2026m3.md).
 - 2026-11-07: ReasonVQA questions about Visual Genome images refer to one object among others via scene-graph context ("the appliance on the street", "the keyboard instrument next to the table"), a possible model for the "more complex image" idea (§3.2.1, demo). Also see [LIT-05](LIT-05-visual-knowledge-graphs.md). Source: [ReasonVQA note](../literature/tran2025reasonvqa.md).
 - 2026-11-12: RETINA builds questions where the query image shows a related entity of the answer document, not its main entity, and shows existing retrievers drop sharply (Table 1, Sec. 1). Closest precedent for the "image shows another entity" role. Source: [Lee et al. note](../literature/lee2025breaking.md).
 - 2026-11-20: Ma et al. composite images (anchor plus a distractor entity, §5.1) are another way to make the image more complex; designed for automatic augmentation of large benchmarks, so for a small curated set the user prefers RETINA or M³-VQA multi-entity images. Not committed. Source: [Ma et al. note](../literature/ma2026identifying.md).
