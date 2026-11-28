@@ -36,6 +36,7 @@ reporting results per label. They are part of the record format ([RP-03](RP-03-d
 - 2026-11-08: entity popularity (e.g. Wikipedia page views or sitelink count; not decided how to measure) is a candidate label, since the vision-only configuration should do better on popular entities (user expectation, InfoSeek §5.2 Fig. 7). Source: [InfoSeek note](../literature/chen2023can.md).
 - 2026-11-08: OVEN also splits results by monthly page views (Fig. 6), supporting popularity as a candidate label next to the InfoSeek evidence. Source: [OVEN note](../literature/hu2023open.md).
 - 2026-11-13: user leaning: QAWiki's answer-type category (§3.1) is a candidate label; its property mention types (§3.3) are too costly to annotate and unlikely to be used. Quality tags are not labels here: tagged items are excluded ([DS-09](DS-09-generation-pipeline.md)). Source: [QAWiki note](../literature/loustaunau2025qawiki.md).
+- 2026-11-28: WikiVQABench classifies questions by question type (first word: Which, What, Who, When, Where, Other; purely lexical), answer type (Descriptive, Numeric, Alphanumeric) and semantic content (Location, Object/Thing, Person, Date/Time, Knowledge Identifier, Other) (§4, Tables 2 and 3). User: all three are possible tags. Source: [WikiVQABench note](../literature/shbita2026wikivqabench.md).
 
 ## Resolution
 
