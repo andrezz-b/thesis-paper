@@ -88,7 +88,7 @@ files).
 
 ## <a id="d-009"></a>D-009 (2026-10-29): Multi-image questions are a stretch goal
 
-- **Status:** decided
+- **Status:** superseded by [D-021](#d-021)
 - **Decision:** Questions with several images are only attempted if time allows.
 - **Rationale:** Pessimistic planning; the single-image dataset comes first.
 - **Related:** [DS-06](questions/DS-06-multi-image-questions.md)
@@ -184,7 +184,7 @@ files).
 
 ## <a id="d-017"></a>D-017 (2026-10-30): The dataset is a contribution, not a research question
 
-- **Status:** tentative
+- **Status:** decided (confirmed by the user 2026-11-28, with [D-020](#d-020))
 - **Decision:** The evaluation dataset is presented as a contribution of the thesis.
   The research questions are only about the agent (RQ1 agent, RQ2 grounding, RQ3
   difficulty; see [FR-01](questions/FR-01-research-questions.md)). The dataset construction has no hypothesis.
@@ -214,3 +214,28 @@ files).
   flagship chat model and Gemma 4 E4B only as the image-input model, so "Gemma, about
   29B" from [D-010](#d-010) does not match. Tentative until the model choice is made.
 - **Related:** [D-010](#d-010), [AG-04](questions/AG-04-gemma-hpc.md), [AG-05](questions/AG-05-experiment-configurations.md)
+
+## <a id="d-020"></a>D-020 (2026-11-28): The benchmark gap exists and the dataset is a valid contribution
+
+- **Status:** decided
+- **Decision:** No existing benchmark provides image + question + executable gold SPARQL
+  over Wikidata together with a shared image index with distractors and agentic
+  evaluation. The dataset is therefore a valid contribution of the thesis.
+- **Rationale:** Evidence from the reviewed benchmarks (M³-VQA, ReasonVQA, WikiVQABench,
+  KVQA, InfoSeek, Encyclopedic-VQA, OVEN, RETINA and others, see [LIT-01](questions/LIT-01-existing-image-sparql-benchmarks.md)) and a
+  discussion with the supervisor (reported by the user, 2026-11-28). This confirms the
+  "contribution" part of [D-017](#d-017); whether the dataset also gets research questions or
+  hypotheses stays as in [D-017](#d-017) (tentative, see [FR-01](questions/FR-01-research-questions.md)).
+- **Related:** [LIT-01](questions/LIT-01-existing-image-sparql-benchmarks.md), [D-002](#d-002), [D-017](#d-017), [FR-01](questions/FR-01-research-questions.md)
+
+## <a id="d-021"></a>D-021 (2026-11-28): Multi-image questions are no longer a stretch goal
+
+- **Status:** decided
+- **Decision:** Questions with several images are removed from the scope, including
+  as a stretch goal. They remain only as a low-priority note on question types
+  ([DS-01](questions/DS-01-question-types.md)): a possible extension for comparison questions, not planned. All questions
+  have a single image. The "dropped first if the schedule slips" rule of [D-015](#d-015) no
+  longer applies; the buffer (including Easter) is the only fallback.
+- **Rationale:** The user judges it not viable in the time available, and no
+  literature read so far uses multi-image questions. Supersedes [D-009](#d-009).
+- **Related:** [D-009](#d-009), [D-015](#d-015), [DS-01](questions/DS-01-question-types.md), [DS-06](questions/DS-06-multi-image-questions.md)

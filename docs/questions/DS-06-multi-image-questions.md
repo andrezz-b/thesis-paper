@@ -1,8 +1,8 @@
 ---
 id: DS-06
-title: How would multi-image questions work (stretch goal)?
+title: How would multi-image questions work (dropped)?
 area: dataset
-status: open
+status: dropped
 phase: dataset
 priority: low
 depends_on: [DS-01, DS-05]
@@ -16,7 +16,7 @@ represented?
 
 ## Why it matters
 
-Multi-image questions are a stretch goal ([D-009](../decisions.md#d-009)). They fit comparison questions well
+Multi-image questions were a stretch goal ([D-009](../decisions.md#d-009)), now removed from the scope ([D-021](../decisions.md#d-021)). They fit comparison questions well
 ("which of these two companies was founded first?").
 
 ## Notes
@@ -27,4 +27,4 @@ Multi-image questions are a stretch goal ([D-009](../decisions.md#d-009)). They 
 
 ## Resolution
 
-_Not resolved yet._
+Dropped (2026-11-28): not viable in the time available and no literature read uses multi-image questions. Kept only as a low-priority note on question types in [DS-01](DS-01-question-types.md). See [D-021](../decisions.md#d-021).

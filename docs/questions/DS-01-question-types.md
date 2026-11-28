@@ -25,7 +25,9 @@ curation process ([DS-09](DS-09-generation-pipeline.md)) and the record format (
   yes/no, list, count. To be formalised from [LIT-02](LIT-02-question-type-taxonomy.md).
 - Decided: the depicted entity is never named in the question ([D-004](../decisions.md#d-004)).
 - Comparison questions need two entities. With one image, the second has to be named
-  in the text or come from a second image (multi-image is a stretch goal, [DS-06](DS-06-multi-image-questions.md)).
+  in the text. Questions with a second image were dropped from the scope
+  ([DS-06](DS-06-multi-image-questions.md), [D-021](../decisions.md#d-021)); at most a low-priority idea for
+  comparison questions, not planned.
 - Possibly quotas per type, so results can be reported per type.
 - 2026-11-04 (supervisor meeting): types should be labelled per item ([DS-14](DS-14-question-labels.md)) and
   cover a difficulty range ([DS-13](DS-13-difficulty-levels.md)).
