@@ -3,10 +3,13 @@
 \setmainfont{Liberation Sans}
 \usepackage[a4paper,margin=2.5cm]{geometry}
 \usepackage[english]{babel}
+\usepackage{csquotes}
 \usepackage{xcolor}
 \usepackage{enumitem}
 \usepackage{pdflscape}
 \usepackage{pgfgantt}
+\usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
+\addbibresource{references.bib}
 \usepackage[hidelinks]{hyperref}
 
 \setlist{itemsep=0.2em,topsep=0.3em}
@@ -15,11 +18,13 @@
 
 % Placeholder for information that is still to be filled in.
 \newcommand{\placeholder}[1]{\textcolor{red!70!black}{[#1]}}
+% Blue marks evidence and decision-status qualifications for review.
+\newcommand{\reviewchange}[1]{\textcolor{blue!60!black}{#1}}
 
 \title{Project Plan\\[0.5em]\large Multimodal Knowledge Graph
 Question Answering\\ using an Agentic/ReAct Framework}
 \author{Andrej Bozic, s243167}
-\date{Draft, version 1 --- \today}
+\date{\today}
 
 \begin{document}
 \maketitle
@@ -31,125 +36,142 @@ Question Answering\\ using an Agentic/ReAct Framework}
   \item \textbf{Period:} 2 November 2026 -- 2 April 2027
 \end{itemize}
 
-\placeholder{TODO: ask the supervisor whether the project plan has a required
-  format or length. Until then this plan is a bullet-point version whose
-  introduction part (Sections 1 to 5, Motivation to Scope) is written
-  so it can later be converted
-  to prose for the thesis introduction. The learning objectives and the timeline
-are only for the project plan.}
-
 \section{Motivation}
 
-\begin{itemize}
-  \item LLM agents can answer natural-language questions over knowledge graphs
-    by iteratively exploring the graph and writing and executing SPARQL
-    queries (SPINACH, GRASP, KGVoyager). Search tools for entities and
-    properties are what makes these agents work. These systems only take text
-    as input.
-  \item Many real questions refer to something the user can show but not name,
-    e.g.\ a photo of a phone with \emph{``In which year was this phone's
-    manufacturer founded?''}. Answering requires first identifying the depicted
-    entity (grounding) and then querying the knowledge graph about it.
-  \item Visual question answering benchmarks that use Wikipedia or Wikidata
-    exist (KVQA, InfoSeek, Encyclopedic-VQA, ReasonVQA,
-      M\textsuperscript{3}-VQA,
-    WikiVQABench, among others). They use Wikidata to \emph{construct}
-    questions, but the answers are not verified by executable SPARQL
-    queries: KVQA withholds its queries, M\textsuperscript{3}-VQA and
-    ReasonVQA release no query, and the others use Wikipedia text or
-    multiple-choice answers.
-  \item In these works the entity is the bottleneck: giving the model the
-    entity name raises accuracy considerably, so grounding and querying
-    should be measured separately.
-  \item No benchmark combines image, entity-free question and executable gold
-    SPARQL over Wikidata with a shared image index with distractors, and none
-    evaluates an agent that queries the graph. The text-only Wikidata
-    benchmarks have gold SPARQL but no images.
-\end{itemize}
+An image can specify the subject of a question without supplying its name.
+For example, a photograph of a phone can accompany the question
+\emph{``In which year was this phone's manufacturer founded?''}. In the
+proposed task, answering this question requires linking the
+entity to its Wikidata item, a step referred to as \emph{grounding},
+and then querying the graph for the requested information. The image
+identifies what the question concerns, while the answer comes from
+relations in the knowledge graph rather than from visible attributes alone.
+
+Agentic text-to-SPARQL systems provide a starting point for the querying
+part of this task. SPINACH and GRASP use large language models (LLMs) to
+explore a knowledge graph, formulate SPARQL queries and revise them using
+execution feedback; both support Wikidata
+\cite{liu2024spinach,walter2025grasp}. KGVoyager uses a related pattern of
+search, exploration and execution on domain-specific graphs, although its
+method does not directly support Wikidata \cite{wisam2026kgvoyager}.
+These systems address text-only questions, leaving visual grounding
+outside their evaluated tasks
+\cite{liu2024spinach,walter2025grasp,wisam2026kgvoyager}.
+
+Knowledge-based visual question answering benchmarks provide
+images and questions, but not necessarily executable reference queries.
+Some use SPARQL to construct questions or obtain answers from Wikidata
+without releasing gold SPARQL
+\cite{shah2019kvqa,ma2026m3,tran2025reasonvqa,shbita2026wikivqabench}.
+Wikipedia articles also serve as answer evidence in several benchmarks,
+rather than answers being evaluated through Wikidata query execution
+\cite{chen2023can,mensink2023encyclopedic,ma2026m3}.
+
+No suitable benchmark was identified in the reviewed
+work that combines
+an image, a question that does not name the depicted entity, executable
+gold SPARQL over Wikidata and a shared image index containing distractors,
+and evaluates an agent that queries Wikidata. Conversely,
+text-only datasets such as SPINACH and QAWiki provide gold SPARQL without
+images \cite{liu2024spinach,loustaunau2025qawiki}. This specific evaluation
+need motivates constructing a dataset before evaluating the multimodal
+agent.
 
 \section{Aim and objectives}
 
-\begin{itemize}
-  \item \textbf{Aim:} answer multimodal questions (an image plus a question
-    that does not name the depicted entity) over Wikidata with an
-    agentic, ReAct-style LLM that generates SPARQL.
-  \item Build an evaluation dataset of (image, question, gold SPARQL) items
-    with a shared vector index of entity images that also contains
-    distractors.
-  \item Build a ReAct-style agent that grounds the image (own vision and/or
-    image-index search) and queries Wikidata, using open-weight models on DTU
-    CampusAI.
-  \item Evaluate the agent on the dataset by executing predicted and gold
-    queries and comparing their results, for several configurations
-    (entity given in the text as oracle, own vision, image index, both).
-\end{itemize}
+The aim of the thesis is to investigate how an agentic, ReAct-style LLM
+can answer multimodal questions over Wikidata by generating SPARQL. Each
+input will consist of an image and a natural-language question that does
+not name the depicted entity. The agent will interleave reasoning with
+tool calls and use the resulting observations to ground the image and
+formulate a query.
+
+The work has three connected objectives. The first is to build an
+evaluation dataset of image, question and gold-SPARQL items, together with
+a shared vector index of entity images. The index will contain images of
+the target entities and distractors, meaning other entities that are not
+the correct grounding for a given item. The second objective is to develop
+an agent that combines Wikidata querying with grounding through the
+model's own visual capabilities, image-index search, or both. It will
+use open-weight models.
+
+The third objective is to evaluate the agent through \emph{execution-based
+evaluation}: predicted and gold queries will be executed, and their
+results will be compared rather than their query strings. The planned
+configurations will supply the entity name in the text as an oracle
+reference, use the model's own vision, use the image index, or combine
+vision and index search. The oracle configuration removes the need to
+recognise the entity from the image, providing a reference for interpreting
+the multimodal configurations.
 
 \section{Research questions}
 
-The dataset is a contribution of the thesis and has no hypothesis. The
-research questions are about the agent and are answered on the dataset. The
-hypotheses are preliminary.
+The research questions concern the agent and will be investigated on the
+proposed dataset. The dataset itself is a contribution, not a research
+question with an associated hypothesis. RQ1--RQ3 and H1--H3 remain
+preliminary and await supervisor feedback.
 
-\begin{description}[style=nextline,leftmargin=1.5em]
-  \item[RQ1 (agent)] How accurately can a ReAct-style agent based on an
-    open-weight LLM answer image-based questions over Wikidata by generating
-    SPARQL, and how large is the gap to an oracle setting in which the entity
-    is named in the text?
-    \begin{itemize}
-      \item \emph{H1:} The agent performs clearly below the oracle setting,
-        and most of the gap comes from failing to identify the entity in the
-        image rather than from writing wrong SPARQL.
-    \end{itemize}
-  \item[RQ2 (grounding)] How do the model's own vision, retrieval from an
-    image index, and the combination of both compare in grounding accuracy
-    and in final answer quality?
-    \begin{itemize}
-      \item \emph{H2:} In grounding accuracy, the image index works better
-        than the model's own vision for less well-known entities, while vision
-        works better for well-known ones. Combining both works best.
-        Popularity is measured by a public popularity statistic (e.g.\ monthly
-        page views; to be decided). For final answer accuracy the opposite
-        has been reported for text pipelines, so the hypothesis is stated for
-        grounding.
-    \end{itemize}
-  \item[RQ3 (difficulty)] How does performance change with question
-    complexity (number of hops, question type) and with the distractors in the
-    image index?
-    \begin{itemize}
-      \item \emph{H3:} Accuracy drops as the number of hops grows and as more
-        look-alike distractors are added. Comparison, count and list questions
-        are harder than single-hop lookups.
-    \end{itemize}
-\end{description}
+\paragraph{RQ1 (agent).}
+How accurately can a ReAct-style agent based on an open-weight LLM answer
+image-based questions over Wikidata by generating SPARQL, and how large is
+the gap to an oracle setting in which the entity is named in the text?
+
+\paragraph{H1.}
+The agent is expected to perform clearly below the oracle setting, with
+most of the gap arising from failure to identify the entity in the image
+rather than from writing incorrect SPARQL.
+
+\paragraph{RQ2 (grounding).}
+How do the model's own vision, retrieval from an image index, and the
+combination of both compare in grounding accuracy and in final answer
+quality?
+
+\paragraph{H2.}
+For grounding accuracy, the image index is expected to work better than
+the model's own vision for less well-known entities, while vision is
+expected to work better for well-known entities. Combining both is
+expected to work best. Popularity will be measured using a public
+statistic.
+
+\paragraph{RQ3 (difficulty).}
+How does performance change with question complexity (number of hops,
+question type) and with the distractors in the image index? Here, a hop
+means following one property edge in the graph towards the answer.
+
+\paragraph{H3.}
+Accuracy is expected to decrease as the number of hops grows and as more
+look-alike distractors are added. Comparison, count and list questions are
+expected to be harder than single-hop lookups.
 
 \section{Contributions}
 
-\begin{itemize}
-  \item A dataset of (image, entity-free question, executable gold SPARQL)
-    items over Wikidata with Wikimedia Commons images, curated manually with
-    LLM-suggested question ideas and split into dev and test.
-  \item A shared image index of entity images with distractors.
-  \item A ReAct-style agent with Wikidata tools and an image-grounding tool,
-    running on open-weight models.
-  \item An execution-based evaluation against oracle, vision-only, index-only
-    and combined configurations, analysed by difficulty, question type and
-    popularity.
-  \item Public release of the dataset and code with image attribution.
-\end{itemize}
+The planned contributions include both evaluation resources and an agent
+study. The resource contribution will be a dataset of Wikimedia Commons
+images paired with questions that do not name the depicted entity and
+executable gold SPARQL over Wikidata. It will be curated manually from
+LLM-suggested question ideas and divided into development and test splits.
+A shared image index containing entity images and distractors will
+accompany the dataset.
+
+The system contribution will be a ReAct-style agent running on open-weight
+models, with Wikidata tools and an image-grounding tool. An execution-based
+evaluation will compare the oracle, vision-only, index-only and combined
+configurations, with analyses by difficulty, question type and entity
+popularity. The dataset and code are intended for public release with
+appropriate image attribution.
 
 \section{Scope and delimitations}
 
-\begin{itemize}
-  \item \textbf{In scope:} Wikidata as the only knowledge graph, with
-    Wikidata-specific agent tools; questions with a single image; the depicted
-    entity is never named in the question; evaluation-only data (dev and test
-    splits, no train split); gold results stored with a snapshot date.
-  \item \textbf{Out of scope:} tools that work across knowledge graphs;
-    training or fine-tuning models; paid model APIs; fully automatic dataset
-    generation (LLMs only suggest question ideas).
-  \item \textbf{Limitations to discuss:} Wikidata changes over time, and
-    Wikidata may be present in the LLM training data.
-\end{itemize}
+The project is restricted to Wikidata and Wikidata-specific agent tools.
+Questions will have a single image and will not name the depicted entity;
+the entity-name oracle is an evaluation configuration rather than a change
+to this task definition. The data will be used for evaluation only, with
+development and test splits and no training split.
+
+Tools that work across knowledge graphs, model training or fine-tuning,
+and paid model APIs are outside the scope. Dataset generation will not be
+fully automatic: LLMs will suggest question ideas, but manual curation
+will determine which become dataset items.
 
 \section{Learning objectives}
 
@@ -170,10 +192,10 @@ hypotheses are preliminary.
     problems.}
     \begin{itemize}
       \item The agent builds on recent work on agentic text-to-SPARQL
-        (SPINACH, GRASP, KGVoyager) and extends it to image input; the
+        \cite{liu2024spinach,walter2025grasp,wisam2026kgvoyager} and extends
+        it to image input; the
         dataset builds on knowledge-based visual question answering
-        benchmarks (InfoSeek, ReasonVQA,
-        M\textsuperscript{3}-VQA).
+        benchmarks \cite{chen2023can,tran2025reasonvqa,ma2026m3}.
     \end{itemize}
   \item \emph{masters technical scientific methodologies, theories, and
       tools, and can take a holistic view of and delimit a complex, open
@@ -255,7 +277,8 @@ hypotheses are preliminary.
 
 The planned schedule is shown in Figure~\ref{fig:gantt}. The project runs in
 three overlapping phases: preparation, dataset construction, and agent
-development with experiments. Writing happens alongside each phase.
+development with experiments. Writing happens alongside each phase,
+with a more dedicated writing period towards the end.
 
 \begin{itemize}
   \item \textbf{Milestones:}
@@ -299,5 +322,10 @@ development with experiments. Writing happens alongside each phase.
     \label{fig:gantt} % chktex 24
   \end{figure}
 \end{landscape}
+
+\begingroup
+\raggedright
+\printbibliography
+\endgroup
 
 \end{document}
