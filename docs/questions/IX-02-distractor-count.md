@@ -23,6 +23,10 @@ Varying the amount could become an ablation or research question.
 
 - The user has no preference yet.
 - 2026-11-08: OVEN has no curated distractor set: every other KB entity (6M) is a candidate. CLIP2CLIP accuracy falls roughly linearly in log candidate count from 20K to 6M, while PaLI is flatter (§6, Fig. 5). How the negatives are sub-sampled is not stated. Supports varying the distractor count as an experiment axis. Source: [OVEN note](../literature/hu2023open.md).
+- 2026-12-04: Storage is not a limit: at 960 px (about 150 to 300 KB per JPEG,
+  [D-022](../decisions.md#d-022)) 5k to 20k distractor images are roughly 1 to 5 GB, and the
+  Hugging Face store has 100 GB ([D-023](../decisions.md#d-023)). The slow part is downloading from
+  Commons: 50 images took about 11 minutes because of rate limiting (measured).
 
 ## Resolution
 

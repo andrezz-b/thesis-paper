@@ -13,7 +13,7 @@ See [`../THESIS.md`](../THESIS.md) for the overall description and
 - Order: phase (`dataset` first, it has a deadline), then priority, then how many
   questions it unblocks transitively. The *Unblocks* column lists direct dependents.
 
-**39 questions:** 13 open, 23 researching, 2 decided, 1 dropped.
+**41 questions:** 14 open, 23 researching, 3 decided, 1 dropped.
 
 ## Ready now
 
@@ -24,16 +24,18 @@ See [`../THESIS.md`](../THESIS.md) for the overall description and
 | [AG-04](AG-04-gemma-hpc.md) | Which CampusAI models and setup are used, and what do they support? | dataset | high | researching | [AG-05](AG-05-experiment-configurations.md) |
 | [LIT-03](LIT-03-kgqa-metrics.md) | Which evaluation metrics does the KGQA literature use, and how are they computed? | dataset | high | researching | [DS-08](DS-08-gold-answers.md), [EV-01](EV-01-metrics.md) |
 | [DS-04](DS-04-endpoint-snapshot.md) | Which Wikidata endpoint and snapshot should be used (WDQS, QLever, dump)? | dataset | high | researching | [DS-08](DS-08-gold-answers.md) |
-| [RP-01](RP-01-image-storage.md) | Where are images stored? | dataset | high | open | [RP-06](RP-06-dataset-versioning.md) |
 | [RP-02](RP-02-languages.md) | Which programming language(s) for the dataset pipeline and the agent? | dataset | high | open | [RP-04](RP-04-repo-structure.md) |
 | [DS-13](DS-13-difficulty-levels.md) | How is question difficulty defined and measured (easy, medium, hard)? | dataset | high | researching | – |
 | [DS-05](DS-05-image-role.md) | What role does the image play; is it always the single subject entity? | dataset | medium | researching | [DS-06](DS-06-multi-image-questions.md), [DS-07](DS-07-related-entity-images.md) |
 | [FR-01](FR-01-research-questions.md) | What are the research questions and hypotheses? | dataset | medium | researching | [FR-02](FR-02-thesis-title.md) |
+| [AG-06](AG-06-text-search-indexes.md) | Which text search indexes (entities, properties) does the agent use, and how are they provided locally? | dataset | medium | open | – |
 | [DS-12](DS-12-query-images-and-leakage.md) | How are query images selected, and how is leakage prevented? | dataset | medium | researching | – |
+| [DS-15](DS-15-gold-query-style.md) | How simple or human-readable should the gold queries be? | dataset | medium | open | – |
 | [LIT-04](LIT-04-distractor-literature.md) | How do related works choose distractors for visual entity retrieval? | dataset | medium | researching | – |
 | [LIT-05](LIT-05-visual-knowledge-graphs.md) | Which visual knowledge graph and scene graph papers are relevant inspiration? | dataset | medium | open | – |
 | [IX-03](IX-03-embedding-models.md) | Which image embedding model(s) are used for the index? | dataset | low | researching | [RP-05](RP-05-multiple-embedding-models.md) |
 | [IX-04](IX-04-index-payload.md) | What does the index store per entity? | dataset | low | researching | – |
+| [RP-06](RP-06-dataset-versioning.md) | How is the dataset versioned, licensed and released? | dataset | low | open | – |
 | [AG-01](AG-01-own-agent-vs-grasp.md) | Build an own agent or build on top of GRASP? | agent | medium | researching | [AG-02](AG-02-tool-set.md), [AG-03](AG-03-agent-framework.md) |
 
 ## Blocked
@@ -53,7 +55,6 @@ See [`../THESIS.md`](../THESIS.md) for the overall description and
 | [DS-07](DS-07-related-entity-images.md) | Can the image show an entity other than the subject of the question? | dataset | low | [DS-05](DS-05-image-role.md) |
 | [DS-11](DS-11-split-proportions.md) | How is the dataset split into dev and test? | dataset | low | [DS-01](DS-01-question-types.md) |
 | [RP-05](RP-05-multiple-embedding-models.md) | How does the repository support several embedding models? | dataset | low | [IX-03](IX-03-embedding-models.md) |
-| [RP-06](RP-06-dataset-versioning.md) | How is the dataset versioned, licensed and released? | dataset | low | [RP-01](RP-01-image-storage.md) |
 | [AG-02](AG-02-tool-set.md) | Which tools does the agent get? | agent | high | [AG-01](AG-01-own-agent-vs-grasp.md) |
 | [AG-05](AG-05-experiment-configurations.md) | Which agent configurations are evaluated? | agent | medium | [AG-04](AG-04-gemma-hpc.md) |
 | [EV-01](EV-01-metrics.md) | Which metrics are reported? | agent | medium | [LIT-03](LIT-03-kgqa-metrics.md) |
@@ -68,6 +69,7 @@ See [`../THESIS.md`](../THESIS.md) for the overall description and
 | [DS-06](DS-06-multi-image-questions.md) | How would multi-image questions work (dropped)? | dropped |
 | [FR-02](FR-02-thesis-title.md) | What is the thesis title? | decided |
 | [LIT-01](LIT-01-existing-image-sparql-benchmarks.md) | Does a benchmark with image + question + gold SPARQL already exist? | decided |
+| [RP-01](RP-01-image-storage.md) | Where are images stored? | decided |
 
 ## By area
 
@@ -84,7 +86,7 @@ See [`../THESIS.md`](../THESIS.md) for the overall description and
 | --- | --- | --- | --- | --- | --- | --- |
 | [LIT-01](LIT-01-existing-image-sparql-benchmarks.md) | Does a benchmark with image + question + gold SPARQL already exist? | decided | dataset | high | – | [FR-01](FR-01-research-questions.md), [DS-01](DS-01-question-types.md), [DS-09](DS-09-generation-pipeline.md) |
 | [LIT-02](LIT-02-question-type-taxonomy.md) | What question-type taxonomy and terminology does the literature use? | researching | dataset | high | – | – |
-| [LIT-03](LIT-03-kgqa-metrics.md) | Which evaluation metrics does the KGQA literature use, and how are they computed? | researching | dataset | high | – | [EV-01](EV-01-metrics.md) |
+| [LIT-03](LIT-03-kgqa-metrics.md) | Which evaluation metrics does the KGQA literature use, and how are they computed? | researching | dataset | high | – | [EV-01](EV-01-metrics.md), [DS-15](DS-15-gold-query-style.md) |
 | [LIT-04](LIT-04-distractor-literature.md) | How do related works choose distractors for visual entity retrieval? | researching | dataset | medium | – | [IX-01](IX-01-distractor-strategy.md) |
 | [LIT-05](LIT-05-visual-knowledge-graphs.md) | Which visual knowledge graph and scene graph papers are relevant inspiration? | open | dataset | medium | – | [LIT-01](LIT-01-existing-image-sparql-benchmarks.md), [DS-05](DS-05-image-role.md), [DS-13](DS-13-difficulty-levels.md) |
 
@@ -95,7 +97,7 @@ See [`../THESIS.md`](../THESIS.md) for the overall description and
 | [DS-01](DS-01-question-types.md) | Which question types will the dataset contain? | open | dataset | high | [LIT-02](LIT-02-question-type-taxonomy.md) | [DS-02](DS-02-wikidata-subset.md), [DS-03](DS-03-hop-depth.md), [DS-06](DS-06-multi-image-questions.md), [DS-09](DS-09-generation-pipeline.md), [DS-11](DS-11-split-proportions.md), [RP-03](RP-03-dataset-format.md) |
 | [DS-02](DS-02-wikidata-subset.md) | Which part of Wikidata is well connected enough to build the dataset on? | researching | dataset | high | – | [DS-03](DS-03-hop-depth.md), [DS-09](DS-09-generation-pipeline.md), [IX-01](IX-01-distractor-strategy.md) |
 | [DS-03](DS-03-hop-depth.md) | What is the maximum number of hops in a question? | open | dataset | medium | [DS-01](DS-01-question-types.md), [DS-02](DS-02-wikidata-subset.md) | – |
-| [DS-04](DS-04-endpoint-snapshot.md) | Which Wikidata endpoint and snapshot should be used (WDQS, QLever, dump)? | researching | dataset | high | – | [DS-02](DS-02-wikidata-subset.md), [DS-08](DS-08-gold-answers.md), [AG-02](AG-02-tool-set.md) |
+| [DS-04](DS-04-endpoint-snapshot.md) | Which Wikidata endpoint and snapshot should be used (WDQS, QLever, dump)? | researching | dataset | high | – | [DS-02](DS-02-wikidata-subset.md), [DS-08](DS-08-gold-answers.md), [AG-02](AG-02-tool-set.md), [AG-06](AG-06-text-search-indexes.md) |
 | [DS-05](DS-05-image-role.md) | What role does the image play; is it always the single subject entity? | researching | dataset | medium | – | [DS-01](DS-01-question-types.md), [DS-06](DS-06-multi-image-questions.md), [DS-07](DS-07-related-entity-images.md) |
 | [DS-06](DS-06-multi-image-questions.md) | How would multi-image questions work (dropped)? | dropped | dataset | low | [DS-01](DS-01-question-types.md), [DS-05](DS-05-image-role.md) | – |
 | [DS-07](DS-07-related-entity-images.md) | Can the image show an entity other than the subject of the question? | researching | dataset | low | [DS-05](DS-05-image-role.md) | – |
@@ -106,6 +108,7 @@ See [`../THESIS.md`](../THESIS.md) for the overall description and
 | [DS-12](DS-12-query-images-and-leakage.md) | How are query images selected, and how is leakage prevented? | researching | dataset | medium | – | [IX-01](IX-01-distractor-strategy.md), [RP-01](RP-01-image-storage.md) |
 | [DS-13](DS-13-difficulty-levels.md) | How is question difficulty defined and measured (easy, medium, hard)? | researching | dataset | high | – | [DS-01](DS-01-question-types.md), [DS-03](DS-03-hop-depth.md), [DS-09](DS-09-generation-pipeline.md), [DS-14](DS-14-question-labels.md), [FR-01](FR-01-research-questions.md) |
 | [DS-14](DS-14-question-labels.md) | Which labels does each dataset question carry? | researching | dataset | medium | [DS-01](DS-01-question-types.md) | [DS-13](DS-13-difficulty-levels.md), [RP-03](RP-03-dataset-format.md), [EV-01](EV-01-metrics.md) |
+| [DS-15](DS-15-gold-query-style.md) | How simple or human-readable should the gold queries be? | open | dataset | medium | – | [DS-08](DS-08-gold-answers.md), [RP-03](RP-03-dataset-format.md), [EV-01](EV-01-metrics.md) |
 
 ### Image index (IX)
 
@@ -125,6 +128,7 @@ See [`../THESIS.md`](../THESIS.md) for the overall description and
 | [AG-03](AG-03-agent-framework.md) | Which agent framework or loop implementation is used? | open | agent | low | [AG-01](AG-01-own-agent-vs-grasp.md) | – |
 | [AG-04](AG-04-gemma-hpc.md) | Which CampusAI models and setup are used, and what do they support? | researching | dataset | high | – | [AG-03](AG-03-agent-framework.md), [AG-05](AG-05-experiment-configurations.md) |
 | [AG-05](AG-05-experiment-configurations.md) | Which agent configurations are evaluated? | researching | agent | medium | [AG-04](AG-04-gemma-hpc.md) | [EV-02](EV-02-baselines.md), [EV-03](EV-03-ablations.md) |
+| [AG-06](AG-06-text-search-indexes.md) | Which text search indexes (entities, properties) does the agent use, and how are they provided locally? | open | dataset | medium | – | [AG-01](AG-01-own-agent-vs-grasp.md), [AG-02](AG-02-tool-set.md) |
 
 ### Evaluation (EV)
 
@@ -138,7 +142,7 @@ See [`../THESIS.md`](../THESIS.md) for the overall description and
 
 | ID | Question | Status | Phase | Priority | Depends on | Informs |
 | --- | --- | --- | --- | --- | --- | --- |
-| [RP-01](RP-01-image-storage.md) | Where are images stored? | open | dataset | high | – | [RP-06](RP-06-dataset-versioning.md) |
+| [RP-01](RP-01-image-storage.md) | Where are images stored? | decided | dataset | high | – | [RP-06](RP-06-dataset-versioning.md) |
 | [RP-02](RP-02-languages.md) | Which programming language(s) for the dataset pipeline and the agent? | open | dataset | high | – | [RP-04](RP-04-repo-structure.md) |
 | [RP-03](RP-03-dataset-format.md) | What is the dataset record format? | open | dataset | medium | [DS-01](DS-01-question-types.md), [DS-08](DS-08-gold-answers.md) | – |
 | [RP-04](RP-04-repo-structure.md) | How is the new dataset repository structured? | open | dataset | medium | [DS-09](DS-09-generation-pipeline.md), [RP-02](RP-02-languages.md) | – |
@@ -178,6 +182,7 @@ flowchart LR
     DS_12["DS-12: How are query images selected, and how is leakage prevented?"]
     DS_13["DS-13: How is question difficulty defined and measured (easy, medium, hard)?"]
     DS_14["DS-14: Which labels does each dataset question carry?"]
+    DS_15["DS-15: How simple or human-readable should the gold queries be?"]
   end
   subgraph IX["Image index"]
     IX_01["IX-01: How are distractor images chosen for the image index?"]
@@ -191,6 +196,7 @@ flowchart LR
     AG_03["AG-03: Which agent framework or loop implementation is used?"]
     AG_04["AG-04: Which CampusAI models and setup are used, and what do they support?"]
     AG_05["AG-05: Which agent configurations are evaluated?"]
+    AG_06["AG-06: Which text search indexes (entities, properties) does the agent use, and how are they provided locally?"]
   end
   subgraph EV["Evaluation"]
     EV_01["EV-01: Which metrics are reported?"]
@@ -244,6 +250,8 @@ flowchart LR
   AG_04 -.-> AG_05
   AG_05 -.-> EV_02
   AG_05 -.-> EV_03
+  AG_06 -.-> AG_01
+  AG_06 -.-> AG_02
   DS_01 -.-> DS_02
   DS_01 -.-> DS_03
   DS_01 -.-> DS_06
@@ -256,6 +264,7 @@ flowchart LR
   DS_04 -.-> DS_02
   DS_04 -.-> DS_08
   DS_04 -.-> AG_02
+  DS_04 -.-> AG_06
   DS_05 -.-> DS_01
   DS_05 -.-> DS_06
   DS_05 -.-> DS_07
@@ -273,6 +282,9 @@ flowchart LR
   DS_14 -.-> DS_13
   DS_14 -.-> RP_03
   DS_14 -.-> EV_01
+  DS_15 -.-> DS_08
+  DS_15 -.-> RP_03
+  DS_15 -.-> EV_01
   FR_01 -.-> FR_02
   FR_01 -.-> DS_01
   FR_01 -.-> EV_02
@@ -284,6 +296,7 @@ flowchart LR
   LIT_01 -.-> DS_01
   LIT_01 -.-> DS_09
   LIT_03 -.-> EV_01
+  LIT_03 -.-> DS_15
   LIT_04 -.-> IX_01
   LIT_05 -.-> LIT_01
   LIT_05 -.-> DS_05
@@ -293,7 +306,7 @@ flowchart LR
   classDef resolved fill:#c8e6c9,stroke:#2e7d32,color:#000
   classDef ready fill:#fff59d,stroke:#f9a825,color:#000
   classDef blocked fill:#e0e0e0,stroke:#757575,color:#000
-  class DS_06,FR_02,LIT_01 resolved
-  class LIT_02,DS_02,AG_04,LIT_03,DS_04,RP_01,RP_02,DS_13,DS_05,FR_01,DS_12,LIT_04,LIT_05,IX_03,IX_04,AG_01 ready
-  class DS_01,DS_09,DS_08,IX_01,DS_10,DS_03,DS_14,IX_02,RP_03,RP_04,DS_07,DS_11,RP_05,RP_06,AG_02,AG_05,EV_01,EV_02,AG_03,EV_03 blocked
+  class DS_06,FR_02,LIT_01,RP_01 resolved
+  class LIT_02,DS_02,AG_04,LIT_03,DS_04,RP_02,DS_13,DS_05,FR_01,AG_06,DS_12,DS_15,LIT_04,LIT_05,IX_03,IX_04,RP_06,AG_01 ready
+  class DS_01,DS_09,DS_08,IX_01,DS_10,DS_03,DS_14,IX_02,RP_03,RP_04,DS_07,DS_11,RP_05,AG_02,AG_05,EV_01,EV_02,AG_03,EV_03 blocked
 ```

@@ -239,3 +239,62 @@ files).
 - **Rationale:** The user judges it not viable in the time available, and no
   literature read so far uses multi-image questions. Supersedes [D-009](#d-009).
 - **Related:** [D-009](#d-009), [D-015](#d-015), [DS-01](questions/DS-01-question-types.md), [DS-06](questions/DS-06-multi-image-questions.md)
+
+## <a id="d-022"></a>D-022 (2026-12-04): All dataset images are 960 px Commons thumbnails
+
+- **Status:** decided
+- **Decision:** Every image of the dataset (query, index and distractor images) is the
+  Commons thumbnail with width 960 px, or the original if it is narrower, kept
+  unchanged (no local re-encoding). The same rule applies to all roles. Width, height,
+  bytes, sha256 and licence are recorded per file. Minimum size and aspect-ratio limits
+  are set in the curation protocol (tentative there).
+- **Rationale:** The supervisor asked for a size standard because Commons originals can
+  be very large (reported by the user, 2026-12-04). 960 is one of the fixed thumbnail
+  widths Wikimedia serves (MediaWiki "Common thumbnail sizes": 20, 40, 60, 120, 250,
+  330, 500, 960, 1280, 1920, 3840 px; other widths may be refused, so the earlier 1024
+  px request was replaced), and it is larger than the input resolution of common
+  embedding and vision models. One rule for all roles avoids a retrieval shortcut where
+  the gold index image differs in size or quality from the distractors (assistant
+  reasoning, agreed by the user).
+- **Related:** [D-005](#d-005), [D-006](#d-006), [DS-12](questions/DS-12-query-images-and-leakage.md), [IX-02](questions/IX-02-distractor-count.md)
+
+## <a id="d-023"></a>D-023 (2026-12-04): Image storage layout and Hugging Face as private working store
+
+- **Status:** decided
+- **Decision:**
+  - Query and index images stay in the item folder in git, next to `item.yaml` and
+    the log, so an item can be inspected in one place.
+  - Distractor images are stored once per Commons file in a shared store
+    (`data/images/`, gitignored; key = MD5 of the normalized file name), mirrored to a
+    private Hugging Face dataset repo (`andrezz-b/thesis-mmkgqa`) for backup and
+    sharing between machines. A manifest in git (`index/images.jsonl`) records size,
+    hash, author and licence of every stored file.
+  - Hugging Face is only the working store. Where the final dataset is released stays
+    open ([RP-06](questions/RP-06-dataset-versioning.md)); [D-011](#d-011) (public repository) is unchanged.
+- **Rationale:** Distractors are part of the shared index ([D-006](#d-006)), not of one item, and
+  the same entity can be a distractor for many items; storing them once avoids copies.
+  Query and index images are about 2 x 250 KB per item, small enough for git. Free
+  Hugging Face accounts include 100 GB of private storage (storage limits page,
+  checked 2026-12-04), far above the estimated 1 to 5 GB; the user has no
+  requirement on where the dataset is stored. End-to-end test on 2026-12-04: 50
+  distractor images pushed, local store deleted, pulled and verified by sha256.
+- **Related:** [RP-01](questions/RP-01-image-storage.md), [RP-06](questions/RP-06-dataset-versioning.md), [D-005](#d-005), [D-006](#d-006), [D-011](#d-011), [IX-02](questions/IX-02-distractor-count.md)
+
+## <a id="d-024"></a>D-024 (2026-12-04): Image metadata is removed at download; distractor images are fetched in bulk later
+
+- **Status:** decided
+- **Decision:**
+  - EXIF, XMP, IPTC and comment data are removed from every dataset image at download,
+    without recompressing (pixels unchanged). This refines [D-022](#d-022): "kept unchanged" means not
+    resized or re-encoded; the stored file and its sha256 are the stripped version.
+  - Thresholds for flagging images, short side at least 300 px and aspect ratio at most
+    3:1, are tentative; the user decides flagged cases.
+  - Distractor images are not downloaded per item. `distractors.json` is the per-item
+    result; the images are fetched in bulk, in long running tasks, when the dataset is
+    close to complete.
+- **Rationale:** 20 of 50 Commons thumbnails kept descriptive metadata, some naming the
+  entity (e.g. ImageDescription "Burg Lichtenfels"), a leak for the agent and for a
+  retriever that reads metadata ([DS-12](questions/DS-12-query-images-and-leakage.md)); stripping is lossless and removes it for every
+  consumer. Commons rate limiting made 50 images take about 11 minutes (measured), so
+  bulk fetching belongs to a separate task (user decision 2026-12-04).
+- **Related:** [D-022](#d-022), [D-023](#d-023), [DS-12](questions/DS-12-query-images-and-leakage.md), [IX-02](questions/IX-02-distractor-count.md)

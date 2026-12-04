@@ -12,7 +12,7 @@ Markers used below:
 - **[Open: ID]**: an open question; see the file in [`questions/`](questions/README.md).
 - **[Stretch]**: only if time allows.
 
-_Last reviewed: 2026-11-28._
+_Last reviewed: 2026-12-04._
 
 ## TL;DR
 
@@ -93,8 +93,12 @@ Out of scope:
   meeting, not a decision; see [DS-05](questions/DS-05-image-role.md) and [DS-13](questions/DS-13-difficulty-levels.md).
 - **Gold:** each item has a gold SPARQL query that hard-codes the depicted entity
   (e.g. `BIND(wd:Q219691 AS ?product)`) [Tentative], and a gold result [Open: [DS-08](questions/DS-08-gold-answers.md)].
+  Query style (readable with `BIND` and label service vs. minimal like existing KGQA
+  datasets): [Open: [DS-15](questions/DS-15-gold-query-style.md)].
 - **Evaluation:** execution-based. The results of the predicted and gold queries are
   compared [Decided, [D-007](decisions.md#d-007)]. Details: [Open: [DS-08](questions/DS-08-gold-answers.md), [EV-01](questions/EV-01-metrics.md)].
+  How the SPINACH metric treats extra and label columns is to be checked by running it
+  ([LIT-03](questions/LIT-03-kgqa-metrics.md)).
 
 Example from the proof of concept
 ([`examples/nokia`](https://github.com/andrezz-b/thesis-dataset-poc/tree/main/examples/nokia)):
@@ -128,8 +132,12 @@ Nokia 3310 photo + "In which year was this phone's manufacturer founded?". The p
   - Wikimedia Commons photos of the same entity, different from the image in the
     index; Commons licences are followed and attributions generated [Decided, [D-005](decisions.md#d-005)].
   - Selection and leakage rules: [Open: [DS-12](questions/DS-12-query-images-and-leakage.md)].
+- Image files: all images are 960 px Commons thumbnails (original if narrower), the
+  same for query, index and distractor images [Decided, [D-022](decisions.md#d-022)]. Query and
+  index images are kept in the item folders in git; distractor images in a shared store
+  mirrored to a private Hugging Face dataset repo [Decided, [D-023](decisions.md#d-023)].
 - Splits: dev + test, no train [Decided, [D-008](decisions.md#d-008)]. Proportions: [Open: [DS-11](questions/DS-11-split-proportions.md)].
-- Release: a public repository (no Hugging Face release planned) [Decided, [D-011](decisions.md#d-011)].
+- Release: a public repository (no Hugging Face release planned) [Decided, [D-011](decisions.md#d-011)]; Hugging Face is only the private working store for images ([D-023](decisions.md#d-023)); the release form is [Open: [RP-06](questions/RP-06-dataset-versioning.md)].
 
 ## Image index
 
@@ -151,6 +159,7 @@ Nokia 3310 photo + "In which year was this phone's manufacturer founded?". The p
   - Exact tool set: [Open: [AG-02](questions/AG-02-tool-set.md)]. Inspiration: SPINACH, GRASP, KGVoyager.
     Leaning: SPINACH's Wikidata tools plus the image-index search as one more tool in the
     same loop, and a high-level zero-shot prompt like SPINACH's [Tentative].
+- Entity and property text search indexes (reuse SPINACH/GRASP's or build locally): [Open: [AG-06](questions/AG-06-text-search-indexes.md)].
 - The tools are specific to Wikidata [Decided, [D-003](decisions.md#d-003)].
 - Own implementation vs. building on GRASP: [Open: [AG-01](questions/AG-01-own-agent-vs-grasp.md)]. Leaning towards an own
   implementation, to learn more.
@@ -185,7 +194,7 @@ supervisor as inspiration for visual papers [Open: [LIT-05](questions/LIT-05-vis
 | Project plan | this repo, `plan/` | draft v1 ([PR #1](https://github.com/andrezz-b/thesis-paper/pull/1)); title and metadata are placeholders |
 | Published PDFs | https://andrezz-b.github.io/thesis-paper/ | GitHub Pages |
 | Dataset proof of concept | [andrezz-b/thesis-dataset-poc](https://github.com/andrezz-b/thesis-dataset-poc) (local checkout: `../dataset-poc`) | JavaScript (Node 24), Qdrant, CLIP ViT-B/32; 4 hand-made [examples](https://github.com/andrezz-b/thesis-dataset-poc/tree/main/examples) (egg chair, Game Boy, Nokia 3310, ThinkPad), 26 indexed entities each |
-| Dataset repository | not created yet | new repo based on the POC [Decided, [D-012](decisions.md#d-012)]; open: [RP-01](questions/RP-01-image-storage.md) to [RP-06](questions/RP-06-dataset-versioning.md) |
+| Dataset repository | not created yet | new repo based on the POC [Decided, [D-012](decisions.md#d-012)]; image storage decided ([RP-01](questions/RP-01-image-storage.md)); open: [RP-02](questions/RP-02-languages.md) to [RP-06](questions/RP-06-dataset-versioning.md) |
 | Agent code | not created yet | language and base: [Open: [RP-02](questions/RP-02-languages.md), [AG-01](questions/AG-01-own-agent-vs-grasp.md)] |
 
 ## Glossary

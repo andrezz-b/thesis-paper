@@ -24,6 +24,12 @@ to a fixed version.
 - The POC generates
   [`ATTRIBUTION.md`](https://github.com/andrezz-b/thesis-dataset-poc/blob/main/ATTRIBUTION.md)
   from Commons metadata.
+- 2026-12-04: Images are served from a private Hugging Face dataset repo while
+  working ([D-023](../decisions.md#d-023)). Open here: where the final release lives
+  (public GitHub repo as in [D-011](../decisions.md#d-011), a public Hugging Face dataset
+  in Parquet or WebDataset form, Zenodo for a DOI), and how the image files are
+  shipped with it. The shared store has a manifest (`index/images.jsonl`) with the
+  sha256 and licence of every file, which can feed `ATTRIBUTION.md`.
 - The licence of the questions and queries can differ from the image licences.
 
 ## Resolution
