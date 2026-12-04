@@ -97,8 +97,8 @@ Out of scope:
   datasets): [Open: [DS-15](questions/DS-15-gold-query-style.md)].
 - **Evaluation:** execution-based. The results of the predicted and gold queries are
   compared [Decided, [D-007](decisions.md#d-007)]. Details: [Open: [DS-08](questions/DS-08-gold-answers.md), [EV-01](questions/EV-01-metrics.md)].
-  How the SPINACH metric treats extra and label columns is to be checked by running it
-  ([LIT-03](questions/LIT-03-kgqa-metrics.md)).
+  How the SPINACH metric treats extra and label columns was checked by running it
+  ([LIT-03](questions/LIT-03-kgqa-metrics.md)): extra predicted columns, column order and variable names do not matter; a gold label column is ignored by SPINACH's scorer but counted by GRASP's; duplicate rows count as false positives. Multi-column answers are allowed [Decided, [D-025](decisions.md#d-025)]. Leaning, not decided: gold with ID columns only and no ASK gold queries ([DS-15](questions/DS-15-gold-query-style.md), [DS-08](questions/DS-08-gold-answers.md)); SPINACH's F1 as the answer metric ([EV-01](questions/EV-01-metrics.md)).
 
 Example from the proof of concept
 ([`examples/nokia`](https://github.com/andrezz-b/thesis-dataset-poc/tree/main/examples/nokia)):

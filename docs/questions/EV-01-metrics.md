@@ -35,6 +35,7 @@ Defines how results are compared with the literature and across configurations.
 - 2026-11-07: ReasonVQA's metrics (exact match, substring, semantic similarity on answer text; §4.3) do not apply to query results; semantic similarity could only matter for comparing label answers. Contrast, see [LIT-03](LIT-03-kgqa-metrics.md). Source: [ReasonVQA note](../literature/tran2025reasonvqa.md).
 - 2026-11-08: OVEN reports human performance with search tools as a reference: 77.7% harmonic-mean accuracy on 100 examples, about 254 s per example (§5.2, Table 2). Source: [OVEN note](../literature/hu2023open.md).
 - 2026-11-22: H2 is to be stated on grounding accuracy (user, [Tentative]; see [FR-01](FR-01-research-questions.md)), so grounding accuracy split by entity popularity is needed as a reported metric.
+- 2026-12-04: Ran SPINACH's and GRASP's scorers on the pilot item ([LIT-03](LIT-03-kgqa-metrics.md)). User agrees with SPINACH's `f1` / EM as the answer metric (not a decision yet; secondary metrics still open). Reason, assistant reading: it counts a wrong or duplicate row as both a false positive and a false negative, and scores every ASK/SELECT mix 0, while GRASP is more lenient on both. It needs a guard for an empty gold result (0/0 assertion), which gold results must not be anyway.
 
 ## Resolution
 

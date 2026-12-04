@@ -41,6 +41,8 @@ pilot item follow the current style and would need a re-check if the style chang
   patterns, and run the SPINACH metric on label-column variants ([LIT-03](LIT-03-kgqa-metrics.md)) before deciding.
   If the style changes, update the protocol with the `curation-protocol` skill and
   re-review the pilot item.
+- 2026-12-04: Metric result ([LIT-03](LIT-03-kgqa-metrics.md)): on the pilot item a gold `villageLabel` column is ignored by SPINACH's scorer (name ends in `Label`) but counted by GRASP's (IDs only scores 0.667 against it). With ID columns only in the gold, both metrics agree on extra columns, column order, variable names and ASK handling. User leaning (not decided): option (b) or (c) for the labels, i.e. no label columns in gold; ASK gold queries disallowed (a yes/no question has to be rewritten as a SELECT). The `BIND(... AS ?entity)` point is not discussed yet.
+- 2026-12-04 (user): no change to the protocol or the acceptance criteria yet. When resolving this question, also update PROTOCOL.md (S-05, AC-06, the `boolean` answer type in `labels.answer_type`, `answer_vars` becoming all projected variables), via the `curation-protocol` skill, and rewrite and re-review the pilot item `m3vqa-hever-castle-county` (gold query, `gold_result.json`, criteria).
 
 ## Resolution
 

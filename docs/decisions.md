@@ -298,3 +298,10 @@ files).
   consumer. Commons rate limiting made 50 images take about 11 minutes (measured), so
   bulk fetching belongs to a separate task (user decision 2026-12-04).
 - **Related:** [D-022](#d-022), [D-023](#d-023), [DS-12](questions/DS-12-query-images-and-leakage.md), [IX-02](questions/IX-02-distractor-count.md)
+
+## <a id="d-025"></a>D-025 (2026-12-04): Multi-column answers are allowed
+
+- **Status:** decided
+- **Decision:** A gold query may project several answer columns. Single-column answers are not required.
+- **Rationale:** The metric (SPINACH's row-major F1) is built for multi-column results, and extra predicted columns are not penalised (checked by running it on the pilot item, [LIT-03](questions/LIT-03-kgqa-metrics.md)). The current protocol already allows several columns via `answer_vars`. Whether label columns and ASK queries are allowed is not part of this decision ([DS-15](questions/DS-15-gold-query-style.md), [DS-08](questions/DS-08-gold-answers.md)).
+- **Related:** [DS-08](questions/DS-08-gold-answers.md), [DS-15](questions/DS-15-gold-query-style.md), [LIT-03](questions/LIT-03-kgqa-metrics.md), [D-007](#d-007)
