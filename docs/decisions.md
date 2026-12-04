@@ -305,3 +305,15 @@ files).
 - **Decision:** A gold query may project several answer columns. Single-column answers are not required.
 - **Rationale:** The metric (SPINACH's row-major F1) is built for multi-column results, and extra predicted columns are not penalised (checked by running it on the pilot item, [LIT-03](questions/LIT-03-kgqa-metrics.md)). The current protocol already allows several columns via `answer_vars`. Whether label columns and ASK queries are allowed is not part of this decision ([DS-15](questions/DS-15-gold-query-style.md), [DS-08](questions/DS-08-gold-answers.md)).
 - **Related:** [DS-08](questions/DS-08-gold-answers.md), [DS-15](questions/DS-15-gold-query-style.md), [LIT-03](questions/LIT-03-kgqa-metrics.md), [D-007](#d-007)
+
+## <a id="d-026"></a>D-026 (2026-12-04): Gold queries use a minimal style
+
+- **Status:** decided
+- **Decision:**
+  - The depicted entity is written directly in a triple (`wd:Q... wdt:P... ?x`); no `BIND(... AS ?entity)`.
+  - No label columns: no `SERVICE wikibase:label` and no `rdfs:label` joins in gold queries. Labels are only looked up for display (the reviewer looks them up on Wikidata).
+  - Only answer columns are projected, entity IDs or literals; every projected variable is an answer column (no helper columns).
+  - No ASK gold queries. A yes/no question is rewritten as a SELECT.
+  - `DISTINCT` only when the query would otherwise return duplicate rows. No `PREFIX` lines, and no `ORDER BY`, `LIMIT` or `#defaultView` unless the question needs them.
+- **Rationale:** Gold queries of existing datasets are minimal (QAWiki: direct entity in 99% of queries, no labels, 91% single column; SPINACH: direct entity in 89%; WDQL: `BIND` in 2%, label service removed by its pipeline; sample of 14 queries and counts in [DS-15](questions/DS-15-gold-query-style.md), 2026-12-04). The gold query is not shown to the agent, so `BIND` only affects readability. With ID columns only, SPINACH's and GRASP's scorers agree on extra columns, column order, labels and ASK ([LIT-03](questions/LIT-03-kgqa-metrics.md)); a gold label column is ignored by one and counted by the other. ASK gold queries let a non-empty SELECT prediction score under GRASP's scorer. The minimal rewrite of the pilot item returns the same `village` value on WDQS.
+- **Related:** [DS-15](questions/DS-15-gold-query-style.md), [DS-08](questions/DS-08-gold-answers.md), [LIT-03](questions/LIT-03-kgqa-metrics.md), [RP-03](questions/RP-03-dataset-format.md), [EV-01](questions/EV-01-metrics.md), [D-007](#d-007), [D-025](#d-025)

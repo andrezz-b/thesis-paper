@@ -13,7 +13,7 @@ See [`../THESIS.md`](../THESIS.md) for the overall description and
 - Order: phase (`dataset` first, it has a deadline), then priority, then how many
   questions it unblocks transitively. The *Unblocks* column lists direct dependents.
 
-**41 questions:** 14 open, 23 researching, 3 decided, 1 dropped.
+**41 questions:** 13 open, 23 researching, 4 decided, 1 dropped.
 
 ## Ready now
 
@@ -30,7 +30,6 @@ See [`../THESIS.md`](../THESIS.md) for the overall description and
 | [FR-01](FR-01-research-questions.md) | What are the research questions and hypotheses? | dataset | medium | researching | [FR-02](FR-02-thesis-title.md) |
 | [AG-06](AG-06-text-search-indexes.md) | Which text search indexes (entities, properties) does the agent use, and how are they provided locally? | dataset | medium | open | – |
 | [DS-12](DS-12-query-images-and-leakage.md) | How are query images selected, and how is leakage prevented? | dataset | medium | researching | – |
-| [DS-15](DS-15-gold-query-style.md) | How simple or human-readable should the gold queries be? | dataset | medium | open | – |
 | [LIT-04](LIT-04-distractor-literature.md) | How do related works choose distractors for visual entity retrieval? | dataset | medium | researching | – |
 | [LIT-05](LIT-05-visual-knowledge-graphs.md) | Which visual knowledge graph and scene graph papers are relevant inspiration? | dataset | medium | open | – |
 | [IX-03](IX-03-embedding-models.md) | Which image embedding model(s) are used for the index? | dataset | low | researching | [RP-05](RP-05-multiple-embedding-models.md) |
@@ -67,6 +66,7 @@ See [`../THESIS.md`](../THESIS.md) for the overall description and
 | ID | Question | Status |
 | --- | --- | --- |
 | [DS-06](DS-06-multi-image-questions.md) | How would multi-image questions work (dropped)? | dropped |
+| [DS-15](DS-15-gold-query-style.md) | How simple or human-readable should the gold queries be? | decided |
 | [FR-02](FR-02-thesis-title.md) | What is the thesis title? | decided |
 | [LIT-01](LIT-01-existing-image-sparql-benchmarks.md) | Does a benchmark with image + question + gold SPARQL already exist? | decided |
 | [RP-01](RP-01-image-storage.md) | Where are images stored? | decided |
@@ -108,7 +108,7 @@ See [`../THESIS.md`](../THESIS.md) for the overall description and
 | [DS-12](DS-12-query-images-and-leakage.md) | How are query images selected, and how is leakage prevented? | researching | dataset | medium | – | [IX-01](IX-01-distractor-strategy.md), [RP-01](RP-01-image-storage.md) |
 | [DS-13](DS-13-difficulty-levels.md) | How is question difficulty defined and measured (easy, medium, hard)? | researching | dataset | high | – | [DS-01](DS-01-question-types.md), [DS-03](DS-03-hop-depth.md), [DS-09](DS-09-generation-pipeline.md), [DS-14](DS-14-question-labels.md), [FR-01](FR-01-research-questions.md) |
 | [DS-14](DS-14-question-labels.md) | Which labels does each dataset question carry? | researching | dataset | medium | [DS-01](DS-01-question-types.md) | [DS-13](DS-13-difficulty-levels.md), [RP-03](RP-03-dataset-format.md), [EV-01](EV-01-metrics.md) |
-| [DS-15](DS-15-gold-query-style.md) | How simple or human-readable should the gold queries be? | open | dataset | medium | – | [DS-08](DS-08-gold-answers.md), [RP-03](RP-03-dataset-format.md), [EV-01](EV-01-metrics.md) |
+| [DS-15](DS-15-gold-query-style.md) | How simple or human-readable should the gold queries be? | decided | dataset | medium | – | [DS-08](DS-08-gold-answers.md), [RP-03](RP-03-dataset-format.md), [EV-01](EV-01-metrics.md) |
 
 ### Image index (IX)
 
@@ -306,7 +306,7 @@ flowchart LR
   classDef resolved fill:#c8e6c9,stroke:#2e7d32,color:#000
   classDef ready fill:#fff59d,stroke:#f9a825,color:#000
   classDef blocked fill:#e0e0e0,stroke:#757575,color:#000
-  class DS_06,FR_02,LIT_01,RP_01 resolved
-  class LIT_02,DS_02,AG_04,LIT_03,DS_04,RP_02,DS_13,DS_05,FR_01,AG_06,DS_12,DS_15,LIT_04,LIT_05,IX_03,IX_04,RP_06,AG_01 ready
+  class DS_06,DS_15,FR_02,LIT_01,RP_01 resolved
+  class LIT_02,DS_02,AG_04,LIT_03,DS_04,RP_02,DS_13,DS_05,FR_01,AG_06,DS_12,LIT_04,LIT_05,IX_03,IX_04,RP_06,AG_01 ready
   class DS_01,DS_09,DS_08,IX_01,DS_10,DS_03,DS_14,IX_02,RP_03,RP_04,DS_07,DS_11,RP_05,AG_02,AG_05,EV_01,EV_02,AG_03,EV_03 blocked
 ```

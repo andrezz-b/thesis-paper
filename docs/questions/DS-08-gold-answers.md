@@ -46,3 +46,4 @@ result defines what "correct" means.
 ## Resolution
 
 _Not resolved yet._
+- 2026-12-04: Answer columns and the ASK edge case are settled by [D-026](../decisions.md#d-026) ([DS-15](DS-15-gold-query-style.md)): every projected variable is an answer column (entity IDs or literals), no label columns, no ASK (yes/no questions are rewritten as SELECT). The entity is written directly in the triple, no `BIND`. Still open here: snapshot ([DS-04](DS-04-endpoint-snapshot.md)), verification, ties and multiple valid answers.

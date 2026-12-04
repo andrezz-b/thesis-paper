@@ -2,7 +2,7 @@
 id: DS-15
 title: How simple or human-readable should the gold queries be?
 area: dataset
-status: open
+status: decided
 phase: dataset
 priority: medium
 depends_on: []
@@ -44,6 +44,9 @@ pilot item follow the current style and would need a re-check if the style chang
 - 2026-12-04: Metric result ([LIT-03](LIT-03-kgqa-metrics.md)): on the pilot item a gold `villageLabel` column is ignored by SPINACH's scorer (name ends in `Label`) but counted by GRASP's (IDs only scores 0.667 against it). With ID columns only in the gold, both metrics agree on extra columns, column order, variable names and ASK handling. User leaning (not decided): option (b) or (c) for the labels, i.e. no label columns in gold; ASK gold queries disallowed (a yes/no question has to be rewritten as a SELECT). The `BIND(... AS ?entity)` point is not discussed yet.
 - 2026-12-04 (user): no change to the protocol or the acceptance criteria yet. When resolving this question, also update PROTOCOL.md (S-05, AC-06, the `boolean` answer type in `labels.answer_type`, `answer_vars` becoming all projected variables), via the `curation-protocol` skill, and rewrite and re-review the pilot item `m3vqa-hever-castle-county` (gold query, `gold_result.json`, criteria).
 
+- 2026-12-04: Style survey (SPINACH 320 queries, QAWiki v1 518, WDQL test one-per-cluster 22,638; regex counts). Entity written directly as `wd:Q...`: 89% / 99% / 69%; `BIND(wd:Q... AS ?x)`: 0.9% / 0% / 2.1%; `VALUES` with an entity: 10% / 0.4% / 2.1%; `SERVICE wikibase:label`: 37% / 0% / 0% (WDQL's GRASP pipeline strips it); label column projected: 31% / 0% / 44% (WDQL via `rdfs:label` joins); single answer column: 15% / 91% / 20%; ASK: 0% / 6.8% / 5.7%; `PREFIX` lines: 0.6% / 0% / 78%. QAWiki names variables `?sbj`/`?obj`. Minimal rewrite of the pilot gold, `SELECT ?village WHERE { wd:Q1132683 wdt:P131 ?village }`, returns the same `village` value as the frozen result on live WDQS (2026-12-04). Not run: the scorers on the rewritten query (the T1 variants cover it); typed literals (counts, dates) must match datatype in SPINACH's cell comparison, untested.
+- 2026-12-04 (user): decided, see [D-026](../decisions.md#d-026). Includes no `BIND`, `DISTINCT` only when needed, no `PREFIX` lines, no `ORDER BY`/`LIMIT`/`#defaultView` unless needed; the reviewer looks labels up himself (no label side map); yes/no questions are rewritten as SELECT.
+
 ## Resolution
 
-_Not resolved yet._
+Option (b)/(c), the minimal style, see [D-026](../decisions.md#d-026): depicted entity directly in the triple (no `BIND`), no label columns (labels only looked up for display), only answer columns projected, no ASK (yes/no questions rewritten as SELECT), `DISTINCT` only when needed, no `PREFIX` lines, no `ORDER BY`/`LIMIT`/`#defaultView` unless the question needs them. Protocol change follows via `curation-protocol`; pilot item `m3vqa-hever-castle-county` to be rewritten and re-reviewed.
