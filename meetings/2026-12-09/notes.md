@@ -1,4 +1,4 @@
-# Supervisor meeting 2026-12-09: metric run (T1) and gold query style (T2)
+# Supervisor meeting 2026-12-09: metric run (T1), gold query style (T2) and text search indexes (T3)
 
 Task from 2026-12-04: run SPINACH's (and GRASP's) scorer on the pilot item and on
 variants, to see how label columns, duplicates and ASK are treated
@@ -99,9 +99,93 @@ The gold query is not shown to the agent, so `BIND` only affects readability.
 - **Decided ([D-026](../decisions.md#d-026)):** minimal gold style, ID columns only, no
   `BIND`, no ASK (see T2 above); settles [DS-15](../questions/DS-15-gold-query-style.md).
 
+## Image embedding model (IX-03)
+
+Not decided; to be chosen after a run on the pilot items. Working default: CLIP ViT-B/32 (POC).
+
+| # | Candidate | Type | Why |
+| --- | --- | --- | --- |
+| 1 | CLIP ViT-B/32 | image-text | POC baseline, cheap |
+| 2 | CLIP ViT-L/14 | image-text | literature default (OVEN, M3-VQA) |
+| 3 | SigLIP 2 | image-text | used by PMSR, newer than CLIP |
+| 4 | DINOv3 (or DINOv2) | image only | likely good at image-to-image instance retrieval; not used in the notes' papers |
+| 5 | EmbeddingGemma 2 | multimodal (text, image, video, audio) | recent Google model; MIEB-lite 65.67 per model card, no instance retrieval result, not verified beyond the card |
+
+Plan: top-k recall of the entity's index image per query image, same distractors for all
+models. Literature: no paper in the notes compares image encoders systematically.
+Jina and Qwen3-VL-Embedding left out (heavy). Details: [IX-03](../questions/IX-03-embedding-models.md).
+
+## T3: text search indexes (AG-06, DS-04, AG-02)
+
+Task from 2026-12-04: how do SPINACH and GRASP get their entity and property search, can it
+be reused, and what does it cost? Everything below was run or read on 2026-12-05
+(details and caveats in [AG-06](../questions/AG-06-text-search-indexes.md)). No decision.
+
+- **SPINACH:** live Wikidata API `wbsearchentities`; one call returns the top 8 items and
+  top 4 properties (label, ID, description, datatype).
+- **GRASP:** its own `search-rdf` indexes (entities: fuzzy; properties: embeddings with
+  Qwen3-Embedding-0.6B). The paper's description is outdated. Prebuilt Wikidata index is
+  public: 5.4 GB download (built 2026-03-30), 15 GB unpacked, 91.9M entities, about 3 GB RAM,
+  loads in 2 s.
+- **KGVoyager:** indexes classes only and assumes `rdf:type`, which Wikidata does not use;
+  its build failed on the okn.us Wikidata endpoints. Not an option for us.
+- **Local build on a slice:** 1M entities: 10 s, 1.2 GB RAM, 150 MB (about 15 GB for all
+  entities). 14k properties with embeddings on CPU: 454 s, 3.6 GB RAM. The public QLever
+  rejects the full index queries (30 s of query time per 60 s per IP).
+
+### Search quality (592 queries, gold ID in top 10)
+
+| | API @1 | API @10 | GRASP @1 | GRASP @10 |
+| --- | --- | --- | --- | --- |
+| Entities (445) | 0.89 | 0.99 | 0.93 | 0.98 |
+| Properties (147) | 0.92 | 1.00 | 0.90 | 1.00 |
+
+Equal quality on labels, aliases and some phrasings. The API wins on prefixes, accents and
+abbreviations (8 queries), GRASP on case (4). Caveat: mostly easy queries, popular entities.
+
+### Wikidata API rate limit (measured)
+
+Sequential calls: about 20 succeed, then HTTP 429 with `Retry-After` up to about 55 s; about
+0.5 to 1 call per second sustained, per IP. The 592-query run took 59 min instead of a few
+minutes. Stacks with the unknown CampusAI limits ([AG-04](../questions/AG-04-gemma-hpc.md)).
+
+### Local QLever (DS-04)
+
+Not needed for search quality. It has no search API (the text index is separate). Full
+Wikidata: about 110 GB download, about 20 billion triples, 5 h indexing, about 500 GB index.
+It would freeze the SPARQL snapshot; the text search is independent of it (API live, GRASP
+prebuilt 2026-03-30).
+
+### Desync risk (GRASP index with live WDQS)
+
+The prebuilt index is from 2026-03-30, WDQS is live. Entities created later are missing and
+renamed ones differ, so the agent may fail to find a gold entity for reasons unrelated to its
+quality. The API is live and not affected. Possible new acceptance criterion (gold and
+answer-path entities and properties findable in the index used) and a limitation to discuss.
+
+### Options (assistant leaning, not decided)
+
+(a) API with a cache; (b) GRASP's prebuilt index (15 GB, no rate limit, fixed snapshot);
+(c) own index (needs a local QLever for a full entity set). Idea: the agent prototype counts
+endpoint errors and rate limits, runs the prebuilt index in parallel on each search and logs
+mismatches, with observability added to the loop ([AG-04](../questions/AG-04-gemma-hpc.md)).
+
 ## For the meeting
 
 1. Is the minimal, ID-only gold style (D-026) acceptable, so the two metrics agree?
 2. Is rewriting yes/no questions as SELECT instead of ASK acceptable?
 3. Is the entity written directly in the triple (no `BIND`) acceptable?
 4. Typed literals (counts, dates): should the metric check be run before more items?
+5. Release: should the Hugging Face dataset be public at release (RP-06)?
+6. Licence for the questions and gold queries (image licences stay per file): CC BY-SA, CC0 or other (RP-06)?
+7. Image embedding model: is comparing these five on the pilot and choosing afterwards fine, or should another candidate be included (IX-03)?
+8. Text search for the agent (AG-06): API with cache, GRASP's prebuilt index, or an own
+   index? The API allows only about 0.5 to 1 call per second per IP; search quality is equal.
+9. Should the agent prototype log rate limits and compare API vs prebuilt index on real
+   agent queries, and is a local QLever (about 500 GB) for a frozen snapshot worth it (DS-04),
+   or is live WDQS with dated gold results enough?
+10. Using GRASP's index (2026-03-30) with live WDQS can desync: new, renamed or merged
+    entities may be missing from the index. Add an acceptance criterion that the gold entity
+    and answer-path entities and properties are findable in the index used, and list the
+    snapshot mismatch as a limitation (AG-06, DS-09)?
+
