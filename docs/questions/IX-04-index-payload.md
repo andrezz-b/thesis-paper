@@ -2,7 +2,7 @@
 id: IX-04
 title: What does the index store per entity?
 area: index
-status: researching
+status: decided
 phase: dataset
 priority: low
 depends_on: []
@@ -27,7 +27,8 @@ Determines what the image tool returns to the agent.
 - 2026-11-07: M3-VQA stores per entity the Wikipedia summary and the first page image (image corpus), plus at least 3 page sections (text corpus) (paper App. D.3, F.4). Source: [M3-VQA note](../literature/ma2026m3.md).
 - 2026-11-08: OVEN's entity representation is the name (text) plus the first infobox image; a black image when the entity has none (§2 footnote 2, §3, §5.1). Infobox images exist for 2,032,340 of 6,063,945 entities. Source: [OVEN note](../literature/hu2023open.md).
 - 2026-11-13: KnowCoL represents an entity by its Wikipedia description plus the mean embedding of its lead images, falling back to the text embedding when there is no image (Eq. 4, 5, 12). Contrasts with the QID-only payload we lean towards. Source: [KnowCoL note](../literature/zhou2025seeing.md).
+- 2026-12-05: Checked Q1132683 (Hever Castle) on live WDQS: label "Hever Castle", description "Grade I listed country house in Hever, Kent, England, UK". The description answers the pilot item's question (village), so it is excluded. Pilot `distractors.json` already carries `label` per distractor.
 
 ## Resolution
 
-_Not resolved yet._
+The index stores the QID and the English label per entity; the tool configuration decides whether the label is returned (possible ablation, no extra SPARQL query needed). Descriptions are never stored because they can contain the answer. One image per entity (P18); multiple images per entity are a limitation and discussion point. See [D-032](../decisions.md#d-032).

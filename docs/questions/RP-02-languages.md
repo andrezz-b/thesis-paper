@@ -2,7 +2,7 @@
 id: RP-02
 title: Which programming language(s) for the dataset pipeline and the agent?
 area: repo
-status: open
+status: decided
 phase: dataset
 priority: high
 depends_on: []
@@ -28,4 +28,4 @@ Decides whether there is one stack or two, and what can be reused.
 
 ## Resolution
 
-_Not resolved yet._
+Python for the dataset pipeline and the agent. See [D-027](../decisions.md#d-027).

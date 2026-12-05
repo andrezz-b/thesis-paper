@@ -104,7 +104,7 @@ files).
 
 ## <a id="d-011"></a>D-011 (2026-10-29): Release as a public repository
 
-- **Status:** decided
+- **Status:** superseded by [D-029](#d-029) (the "no Hugging Face release" part)
 - **Decision:** The dataset and code are released in public repositories; a Hugging
   Face release is not planned.
 - **Rationale:** User preference.
@@ -317,3 +317,51 @@ files).
   - `DISTINCT` only when the query would otherwise return duplicate rows. No `PREFIX` lines, and no `ORDER BY`, `LIMIT` or `#defaultView` unless the question needs them.
 - **Rationale:** Gold queries of existing datasets are minimal (QAWiki: direct entity in 99% of queries, no labels, 91% single column; SPINACH: direct entity in 89%; WDQL: `BIND` in 2%, label service removed by its pipeline; sample of 14 queries and counts in [DS-15](questions/DS-15-gold-query-style.md), 2026-12-04). The gold query is not shown to the agent, so `BIND` only affects readability. With ID columns only, SPINACH's and GRASP's scorers agree on extra columns, column order, labels and ASK ([LIT-03](questions/LIT-03-kgqa-metrics.md)); a gold label column is ignored by one and counted by the other. ASK gold queries let a non-empty SELECT prediction score under GRASP's scorer. The minimal rewrite of the pilot item returns the same `village` value on WDQS.
 - **Related:** [DS-15](questions/DS-15-gold-query-style.md), [DS-08](questions/DS-08-gold-answers.md), [LIT-03](questions/LIT-03-kgqa-metrics.md), [RP-03](questions/RP-03-dataset-format.md), [EV-01](questions/EV-01-metrics.md), [D-007](#d-007), [D-025](#d-025)
+
+## <a id="d-027"></a>D-027 (2026-12-05): Python for the dataset pipeline and the agent
+
+- **Status:** decided
+- **Decision:** The dataset pipeline and tooling are written in Python (uv). The agent is Python as well.
+- **Rationale:** User decision. The pilot tooling in `paper/dataset/tools/` is already Python with uv; the agent side (OpenAI-compatible CampusAI API, GRASP, most KGQA code) is Python. The JavaScript POC is reference only ([D-012](#d-012)).
+- **Related:** [RP-02](questions/RP-02-languages.md), [RP-04](questions/RP-04-repo-structure.md), [AG-01](questions/AG-01-own-agent-vs-grasp.md)
+
+## <a id="d-028"></a>D-028 (2026-12-05): The dataset repository structure evolves; no fixed layout upfront
+
+- **Status:** decided
+- **Decision:** No repository structure is committed to now. The layout of the dataset repository grows with the work (the pilot in `paper/dataset/` is the working ground) and is only frozen once the pipeline is final.
+- **Rationale:** User preference; the question types, distractor strategy and generation pipeline ([DS-09](questions/DS-09-generation-pipeline.md)) are not settled yet, so a fixed layout would likely be restructured.
+- **Related:** [RP-04](questions/RP-04-repo-structure.md), [DS-09](questions/DS-09-generation-pipeline.md), [D-012](#d-012)
+
+## <a id="d-029"></a>D-029 (2026-12-05): The full dataset is released on Hugging Face, built by a pipeline
+
+- **Status:** decided (visibility and licence still open, see [RP-06](questions/RP-06-dataset-versioning.md))
+- **Decision:**
+  - The full dataset is hosted on Hugging Face (free limits are generous). For now the Hugging Face repo only stores the distractor images ([D-023](#d-023)).
+  - After the pilot, a pipeline is finalised that builds the whole dataset from the curated sources: questions, gold queries, query images, index images and their attributions.
+  - This supersedes the "no Hugging Face release is planned" part of [D-011](#d-011); the code stays in a public repository.
+- **Rationale:** User decision; Hugging Face limits fit the dataset size and avoid committing images to git.
+- **Related:** [RP-06](questions/RP-06-dataset-versioning.md), [RP-01](questions/RP-01-image-storage.md), [D-011](#d-011), [D-022](#d-022), [D-023](#d-023)
+
+## <a id="d-030"></a>D-030 (2026-12-05): Dataset versions use Hugging Face features
+
+- **Status:** decided
+- **Decision:** Dataset versions are tracked with the Hugging Face Hub's own features (git-based revisions, tags and commit hashes of the dataset repo); thesis results cite a tagged revision. No separate Zenodo DOI is planned for now.
+- **Rationale:** User decision; follows from hosting the full dataset on Hugging Face ([D-029](#d-029)). Whether to add a Zenodo DOI was not discussed beyond this; it is not planned.
+- **Related:** [RP-06](questions/RP-06-dataset-versioning.md), [D-029](#d-029)
+
+## <a id="d-031"></a>D-031 (2026-12-05): The pilot uses live WDQS with frozen gold results
+
+- **Status:** tentative
+- **Decision:** For the pilot, gold queries run on the live Wikidata Query Service; each gold result is frozen with a timestamp and the endpoint. The final endpoint or snapshot for the released dataset stays open.
+- **Rationale:** User confirmation (2026-12-05) of what the pilot already does (gold results frozen 2026-12-02, protocol 0.5.1).
+- **Related:** [DS-04](questions/DS-04-endpoint-snapshot.md), [DS-08](questions/DS-08-gold-answers.md)
+
+## <a id="d-032"></a>D-032 (2026-12-05): The index stores QID and English label; the tool config decides what is returned
+
+- **Status:** decided
+- **Decision:**
+  - The image index stores the QID and the English label per entity. The tool configuration decides whether the label is returned to the agent (QID only vs QID + label); this is a possible ablation. With the label stored, returning it needs no extra SPARQL query.
+  - Descriptions are never stored or returned (they can contain the answer, e.g. Hever Castle: "in Hever, Kent, England").
+  - One image per entity (the P18 file). Several images per entity is a limitation and discussion point.
+- **Rationale:** User decision. The pilot `distractors.json` already carries the label per distractor. Checked on Q1132683 on live WDQS, 2026-12-05. (Wording corrected in place with the user's permission.)
+- **Related:** [IX-04](questions/IX-04-index-payload.md), [AG-02](questions/AG-02-tool-set.md), [EV-03](questions/EV-03-ablations.md)

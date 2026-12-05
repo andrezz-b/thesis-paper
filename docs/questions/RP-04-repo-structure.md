@@ -2,7 +2,7 @@
 id: RP-04
 title: How is the new dataset repository structured?
 area: repo
-status: open
+status: decided
 phase: dataset
 priority: medium
 depends_on: [DS-09, RP-02]
@@ -40,4 +40,4 @@ not require restructuring later.
 
 ## Resolution
 
-_Not resolved yet._
+No fixed structure now; the layout evolves with the work and is frozen once the pipeline is final. See [D-028](../decisions.md#d-028).

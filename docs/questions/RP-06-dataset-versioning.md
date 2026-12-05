@@ -2,7 +2,7 @@
 id: RP-06
 title: How is the dataset versioned, licensed and released?
 area: repo
-status: open
+status: researching
 phase: dataset
 priority: low
 depends_on: [RP-01]
@@ -30,6 +30,8 @@ to a fixed version.
   in Parquet or WebDataset form, Zenodo for a DOI), and how the image files are
   shipped with it. The shared store has a manifest (`index/images.jsonl`) with the
   sha256 and licence of every file, which can feed `ATTRIBUTION.md`.
+- 2026-12-05: Decided direction ([D-029](../decisions.md#d-029)): the full dataset is released on Hugging Face, built by a pipeline finalised after the pilot (questions, gold queries, query and index images, attributions). Still open: public or private, the licence of questions and queries, how versions are tagged (e.g. HF revisions), and whether a Zenodo DOI is also wanted.
+- 2026-12-05: Versions use Hugging Face features (revisions and tags), [D-030](../decisions.md#d-030). Public or private and the licence of questions and queries are on the agenda of the supervisor meeting 2026-12-09 (`meetings/2026-12-09/notes.md`, items 5 and 6).
 - The licence of the questions and queries can differ from the image licences.
 
 ## Resolution

@@ -12,7 +12,7 @@ Markers used below:
 - **[Open: ID]**: an open question; see the file in [`questions/`](questions/README.md).
 - **[Stretch]**: only if time allows.
 
-_Last reviewed: 2026-12-04._
+_Last reviewed: 2026-12-05._
 
 ## TL;DR
 
@@ -33,6 +33,7 @@ it.
 | Start | 2026-11-02 | [Decided] |
 | Project plan hand-in | 2026-12-02 | [Tentative], [D-015](decisions.md#d-015) |
 | Agent prototype on the POC examples (about one week) | 2026-12-07 to 2026-12-18 | [Tentative], [D-015](decisions.md#d-015) |
+| Pilot round of curation (what it must deliver: [DS-16](questions/DS-16-pilot-round.md)) | 2026-12-14 to 2026-12-22 | [Tentative], [D-015](decisions.md#d-015) |
 | Dataset frozen | 2027-01-22 | [Tentative] personal deadline, [D-015](decisions.md#d-015) |
 | Results frozen | 2027-03-16 | [Tentative], [D-015](decisions.md#d-015) |
 | Full draft to supervisor | 2027-03-22 | [Tentative], [D-015](decisions.md#d-015) |
@@ -111,7 +112,7 @@ Nokia 3310 photo + "In which year was this phone's manufacturer founded?". The p
 - Knowledge graph: Wikidata [Decided, [D-003](decisions.md#d-003)].
   - Which domains or classes ("well connected"): [Open: [DS-02](questions/DS-02-wikidata-subset.md)]. The main criterion is
     available hop paths; image coverage (P18) is secondary [Tentative].
-  - Endpoint and snapshot (WDQS, QLever, dump): [Open: [DS-04](questions/DS-04-endpoint-snapshot.md)].
+  - Endpoint and snapshot (WDQS, QLever, dump): pilot on live WDQS with frozen results [Tentative, [D-031](decisions.md#d-031)]; final choice [Open: [DS-04](questions/DS-04-endpoint-snapshot.md)].
   - Maximum hop depth: [Open: [DS-03](questions/DS-03-hop-depth.md)].
 - Question types:
   - Initial ideas: single-hop ("first order"), multi-hop, comparison, yes/no, list,
@@ -137,7 +138,7 @@ Nokia 3310 photo + "In which year was this phone's manufacturer founded?". The p
   index images are kept in the item folders in git; distractor images in a shared store
   mirrored to a private Hugging Face dataset repo [Decided, [D-023](decisions.md#d-023)].
 - Splits: dev + test, no train [Decided, [D-008](decisions.md#d-008)]. Proportions: [Open: [DS-11](questions/DS-11-split-proportions.md)].
-- Release: a public repository (no Hugging Face release planned) [Decided, [D-011](decisions.md#d-011)]; Hugging Face is only the private working store for images ([D-023](decisions.md#d-023)); the release form is [Open: [RP-06](questions/RP-06-dataset-versioning.md)].
+- Release: the full dataset on Hugging Face, built by a pipeline finalised after the pilot (questions, gold queries, query and index images, attributions) [Decided, [D-029](decisions.md#d-029)]; for now Hugging Face only stores distractor images ([D-023](decisions.md#d-023)); code in a public repository ([D-011](decisions.md#d-011), superseded in part). Versions: Hugging Face revisions and tags [Decided, [D-030](decisions.md#d-030)]. Visibility and licence: [Open: [RP-06](questions/RP-06-dataset-versioning.md)], on the 2026-12-09 meeting agenda.
 
 ## Image index
 
@@ -147,9 +148,8 @@ Nokia 3310 photo + "In which year was this phone's manufacturer founded?". The p
 - Distractors:
   - Initial idea: entities of the same or a closely related category [Tentative].
   - Strategy: [Open: [IX-01](questions/IX-01-distractor-strategy.md)]. Amount: [Open: [IX-02](questions/IX-02-distractor-count.md)].
-- Embedding model: CLIP ViT-B/32 as in the POC [Tentative]. Comparing others is a
-  nice-to-have [Open: [IX-03](questions/IX-03-embedding-models.md)].
-- Payload per entity: leaning towards the QID only [Tentative; Open: [IX-04](questions/IX-04-index-payload.md)].
+- Embedding model: CLIP ViT-B/32 as in the POC is the working default [Tentative]. Five candidates (CLIP ViT-B/32, CLIP ViT-L/14, SigLIP 2, DINOv3, EmbeddingGemma 2) are compared on the pilot items and the model is chosen afterwards [Open: [IX-03](questions/IX-03-embedding-models.md)].
+- Payload per entity: the QID and the English label are stored; the tool configuration decides whether the label is returned (possible ablation); the description is never stored [Decided, [D-032](decisions.md#d-032)]. One image per entity (P18); several images per entity is a limitation and discussion point.
 
 ## Agent
 
@@ -194,8 +194,8 @@ supervisor as inspiration for visual papers [Open: [LIT-05](questions/LIT-05-vis
 | Project plan | this repo, `plan/` | draft v1 ([PR #1](https://github.com/andrezz-b/thesis-paper/pull/1)); title and metadata are placeholders |
 | Published PDFs | https://andrezz-b.github.io/thesis-paper/ | GitHub Pages |
 | Dataset proof of concept | [andrezz-b/thesis-dataset-poc](https://github.com/andrezz-b/thesis-dataset-poc) (local checkout: `../dataset-poc`) | JavaScript (Node 24), Qdrant, CLIP ViT-B/32; 4 hand-made [examples](https://github.com/andrezz-b/thesis-dataset-poc/tree/main/examples) (egg chair, Game Boy, Nokia 3310, ThinkPad), 26 indexed entities each |
-| Dataset repository | not created yet | new repo based on the POC [Decided, [D-012](decisions.md#d-012)]; image storage decided ([RP-01](questions/RP-01-image-storage.md)); open: [RP-02](questions/RP-02-languages.md) to [RP-06](questions/RP-06-dataset-versioning.md) |
-| Agent code | not created yet | language and base: [Open: [RP-02](questions/RP-02-languages.md), [AG-01](questions/AG-01-own-agent-vs-grasp.md)] |
+| Dataset repository | not created yet | new repo based on the POC [Decided, [D-012](decisions.md#d-012)]; Python [Decided, [D-027](decisions.md#d-027)]; structure evolves, not fixed upfront [Decided, [D-028](decisions.md#d-028)]; image storage decided ([RP-01](questions/RP-01-image-storage.md)); open: [RP-06](questions/RP-06-dataset-versioning.md) |
+| Agent code | not created yet | language Python [Decided, [D-027](decisions.md#d-027)]; base: [Open: [AG-01](questions/AG-01-own-agent-vs-grasp.md)] |
 
 ## Glossary
 

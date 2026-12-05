@@ -30,6 +30,16 @@ To check with the people running it:
 - context length;
 - API type (OpenAI-compatible?), rate limits and throughput, availability;
 - whether things can be swapped for tests (e.g. vision on or off, another model).
+- 2026-12-05 (user idea, not decided; prototype scope): let the agent prototype count endpoint
+  errors and rate limits (Wikidata search API, WDQS, CampusAI: HTTP status, `Retry-After`,
+  waiting time, retries) and run the GRASP prebuilt index in parallel on every search call,
+  logging mismatches (gold ID or the agent's chosen ID present or not in each result list,
+  rank, overlap of the two lists, latency). Possibly add observability (structured per-call
+  logs or tracing, with run IDs) to whichever loop is used, so that rate-limit waiting,
+  tool counts and search mismatches are measured on real agent queries and not only on
+  labels ([AG-06](AG-06-text-search-indexes.md), [AG-03](AG-03-agent-framework.md), [EV-01](EV-01-metrics.md) cost and time). Reason: the T3 measurement showed the
+  Wikidata API allows only a burst of about 20 calls and then about 0.5 to 1 call per
+  second per IP, which stacks with the unknown CampusAI limits.
 - 2026-11-03 (user, CampusAI catalog; weights name the checkpoint behind an alias, the
   alias stays stable when the model changes): 6 models, 7 names. OpenAI-compatible API
   with a key from the console; browser chat also available. Only reachable through the
