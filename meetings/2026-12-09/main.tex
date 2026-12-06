@@ -1,0 +1,328 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage{booktabs,tabularx,array}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage[linkbordercolor={0 0.4 0.8},urlbordercolor={0 0.4
+0.8},pdfborder={0 0 1}]{hyperref}
+\setlist{nosep,leftmargin=1.4em,itemsep=2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\emergencystretch=2em
+\newcommand{\gh}{https://github.com/andrezz-b/thesis-paper/blob/main/docs/}
+\newcommand{\q}[2]{\href{\gh questions/#1.md}{#2}}
+\newcommand{\dec}[2]{\href{\gh decisions.md\##1}{#2}}
+
+\title{Supervisor meeting 2026-12-09}
+\date{}
+\begin{document}
+\maketitle
+
+\section{SPINACH and GRASP metric evaluations}
+
+\subsection*{Setup}
+\begin{itemize}
+  \item Item: \texttt{m3vqa-hever-castle-county}. Gold:
+    \texttt{SELECT ?village ?villageLabel}, 1 row,
+    \texttt{answer\_vars: [village]}.
+  \item Code: SPINACH \texttt{eval.py} (commit \texttt{65cf2a3}), GRASP
+    \texttt{src/grasp/sparql/metrics.py} (commit \texttt{cd4b08b}).
+    Scoring functions only, with synthetic predictions (no model output).
+\end{itemize}
+
+\subsection*{F1 per variant}
+\begin{tabular}{@{}lll@{}}
+  \toprule
+  Variant & SPINACH & GRASP \\
+  \midrule
+  gold vs gold & 1.00 & 1.00 \\
+  IDs only (no \texttt{villageLabel}) & \textbf{1.00} & \textbf{0.67} \\
+  extra label column & 1.00 & 1.00 \\
+  extra non-label column & 1.00 & 0.67 \\
+  column order swapped & 1.00 & 1.00 \\
+  variable renamed & 1.00 & 0.67 \\
+  labels instead of IDs & 0.00 & 0.67 \\
+  duplicate row & 0.67 & 0.67 \\
+  wrong entity / empty result & 0.00 & 0.00 \\
+  ASK instead of SELECT & 0.00 & 0.00 \\
+  \bottomrule
+\end{tabular}
+
+With a gold of ID columns only, both give 1.00 for extra label columns and
+extra columns.
+
+\subsection*{Findings}
+\begin{itemize}
+  \item \textbf{Label column in gold:} SPINACH ignores gold columns named
+    \texttt{*Label} or \texttt{*Description} (a rule in the code, not in the
+    paper), so it is harmless. GRASP counts them, so a prediction without the
+    label column loses recall.
+  \item \textbf{Extra predicted columns, column order, variable names, row
+    order:} no effect in both.
+  \item \textbf{Duplicate rows:} penalised as false positives (rows are never
+    deduplicated).
+  \item \textbf{Labels instead of IDs:} cannot score, because values are
+    compared as whole cells.
+  \item \textbf{ASK:} SPINACH scores any ASK/SELECT mix 0. GRASP scores a
+    non-empty SELECT against an ASK gold as 1 unless \texttt{strict\_ask} is
+    set, so a trivial prediction can score.
+  \item \textbf{Other differences:} with a gold of 2 or more rows, GRASP is
+    more lenient on wrong or duplicate rows (0.67 vs 0.50). SPINACH crashes on
+    empty vs empty (0/0). GRASP uses exact tuple matching above 1024 rows.
+\end{itemize}
+
+\section{T2: gold query style (\q{DS-15-gold-query-style}{DS-15})}
+Task from 2026-12-04: collect gold queries from SPINACH, QAWiki and WDQL,
+compare how they bind entities, use labels and project columns, and rewrite the
+pilot item's gold query in the minimal style.
+
+\subsection*{Survey (regex counts over all queries)}
+Data: SPINACH dev + test (320), QAWiki v1 simple TSV (518, snapshot
+2025-09-09), WDQL test split, one sample per cluster (22,638, release
+03-09-26).
+
+\begin{tabularx}{\linewidth}{@{}Xlll@{}}
+  \toprule
+  Feature & SPINACH & QAWiki & WDQL \\
+  \midrule
+  Entity written directly as \texttt{wd:Q...} & 89\% & 99\% & 69\% \\
+  \texttt{BIND(wd:Q... AS ?x)} & 0.9\% & 0\% & 2.1\% \\
+  \texttt{SERVICE wikibase:label} & 37\% & 0\% & 0\% (removed by
+  GRASP's pipeline) \\
+  Label column projected & 31\% & 0\% & 44\% (via \texttt{rdfs:label} joins) \\
+  Single answer column & 15\% & 91\% & 20\% \\
+  ASK & 0\% & 6.8\% & 5.7\% \\
+  \texttt{PREFIX} lines & 0.6\% & 0\% & 78\% \\
+  \bottomrule
+\end{tabularx}
+
+QAWiki is the most minimal (\texttt{SELECT ?obj WHERE \{ wd:Q7245 wdt:P1477
+?obj \}}). SPINACH queries are real forum queries with mixed style. The pilot
+style (\texttt{BIND} plus label service) is rare in all three.
+
+\subsection*{Pilot item rewrite}
+\texttt{SELECT ?village WHERE \{ wd:Q1132683 wdt:P131 ?village \}} returns the
+same \texttt{village} value as the old query.
+
+\subsection*{Rule set (\dec{d-026}{D-026})}
+\begin{itemize}
+  \item Entity written directly in a triple, no \texttt{BIND}.
+  \item No label columns (no \texttt{SERVICE wikibase:label}, no
+    \texttt{rdfs:label} join); labels are only looked up for display.
+  \item Only answer columns projected (IDs or literals);
+    \texttt{answer\_vars} = all projected variables.
+  \item No ASK; a yes/no question is rewritten as a SELECT question.
+  \item \texttt{DISTINCT} only when needed; no \texttt{PREFIX} lines; no
+    \texttt{ORDER BY}, \texttt{LIMIT} or \texttt{\#defaultView} unless the
+    question needs them.
+\end{itemize}
+
+\section{Image embedding model (\q{IX-03-embedding-models}{IX-03})}
+
+\begin{tabularx}{\linewidth}{@{}rllX@{}}
+  \toprule
+  \# & Candidate & Type & Why \\
+  \midrule
+  1 & CLIP ViT-B/32 & image-text & POC baseline, cheap \\
+  2 & CLIP ViT-L/14 & image-text & literature default (OVEN, M3-VQA) \\
+  3 & SigLIP 2 & image-text & used by PMSR, newer than CLIP \\
+  4 & DINOv3 (or DINOv2) & image only & likely good at image-to-image instance
+  retrieval; not used in the notes' papers \\
+  5 & EmbeddingGemma 2 & multimodal (text, image, video, audio) & recent Google
+  model; MIEB-lite 65.67 per model card, no instance retrieval result, not
+  verified beyond the card \\
+  \bottomrule
+\end{tabularx}
+
+Plan: Run tests on pilot items - top-k recall of the entity's index image per
+query image, same distractors for all models.
+
+\section{T3: text search indexes
+  (\q{AG-06-text-search-indexes}{AG-06},
+\q{DS-04-endpoint-snapshot}{DS-04}, \q{AG-02-tool-set}{AG-02})}
+Task from 2026-12-04: how do SPINACH and GRASP get their entity and property
+search, can it be reused, and what does it cost? Everything below was run or
+read on 2026-12-05 (details and caveats in
+\q{AG-06-text-search-indexes}{AG-06}). No decision.
+
+\begin{itemize}
+  \item \textbf{SPINACH:} live Wikidata API \texttt{wbsearchentities}; one call
+    returns the top 8 items and top 4 properties (label, ID, description,
+    datatype).
+  \item \textbf{GRASP:} its own \texttt{search-rdf} indexes (entities: fuzzy;
+    properties: embeddings with Qwen3-Embedding-0.6B). The paper's description
+    is outdated. Prebuilt Wikidata index is public: 5.4 GB download (built
+    2026-03-30), 15 GB unpacked, 91.9M entities, about 3 GB RAM, loads in 2 s.
+  \item \textbf{KGVoyager:} indexes classes only and assumes
+    \texttt{rdf:type}, which Wikidata does not use; its build failed on the
+    okn.us Wikidata endpoints. Not an option for us.
+  \item \textbf{Local build on a slice:} 1M entities: 10 s, 1.2 GB RAM, 150 MB
+    (about 15 GB for all entities). 14k properties with embeddings on CPU: 454
+    s, 3.6 GB RAM. The public QLever rejects the full index queries (30 s of
+    query time per 60 s per IP).
+\end{itemize}
+
+\subsection*{Search quality (592 queries, gold ID in top 10)}
+\begin{tabular}{@{}lllll@{}}
+  \toprule
+  & API @1 & API @10 & GRASP @1 & GRASP @10 \\
+  \midrule
+  Entities (445) & 0.89 & 0.99 & 0.93 & 0.98 \\
+  Properties (147) & 0.92 & 1.00 & 0.90 & 1.00 \\
+  \bottomrule
+\end{tabular}
+
+Equal quality on labels, aliases and some phrasings. The API wins on prefixes,
+accents and abbreviations (8 queries), GRASP on case (4). Caveat: mostly easy
+queries, popular entities.
+
+\subsection*{Wikidata API rate limit (measured)}
+Sequential calls: about 20 succeed, then HTTP 429 with \texttt{Retry-After} up
+to about 55 s; about 0.5 to 1 call per second sustained, per IP. The 592-query
+run took 59 min instead of a few minutes. Could stack with the CampusAI limits
+(\q{AG-04-gemma-hpc}{AG-04}).
+
+\subsection*{Local QLever (\q{DS-04-endpoint-snapshot}{DS-04})}
+\begin{itemize}
+  \item Not needed for search quality. It has no search API (the text index is
+    separate). Full
+  \item Wikidata: about 110 GB download, about 20 billion triples, 5 h
+    indexing, about 500 GB index.
+  \item It would freeze the SPARQL snapshot; the text search is independent of
+    it (API live, GRASP prebuilt 2026-03-30).
+  \item We would not depend on any rate possible rate limits, but very large
+    size would need an HPC like machine to store and run it, and it would have
+    to be available almost always
+\end{itemize}
+
+\subsection*{Desync risk (GRASP index with live WDQS)}
+\begin{itemize}
+  \item The prebuilt index is from 2026-03-30, WDQS is live. Entities created
+    later are missing and renamed ones differ, so the agent may fail to find a
+    gold entity for reasons unrelated to its quality.
+  \item Possible new acceptance criterion (gold and answer-path entities and
+    properties findable in the index used) and a limitation to discuss.
+\end{itemize}
+
+\subsection*{Options}
+\begin{itemize}
+  \item (a) API with a cache;
+    \begin{itemize}
+      \item Biggest risk of rate limits, especially later on when running a lot
+        of experiments
+    \end{itemize}
+  \item (b) GRASP's prebuilt index (15 GB, no rate limit, fixed snapshot);
+    \begin{itemize}
+      \item Desync risk, and possible worse performance than API, I think it's
+        fine to accept and list as limitation in the thesis
+    \end{itemize}
+  \item (c) own index (needs a local QLever for a full entity set).
+\end{itemize}
+
+Idea: the agent prototype counts endpoint errors and rate limits, runs the
+prebuilt index in parallel on each search and logs mismatches
+
+\section{Image source (\dec{d-005}{D-005},
+\q{DS-12-query-images-and-leakage}{DS-12})}
+While going through the datasets some of the image sources are not Commons, and
+some have non-redistributable licenses, and some are just missing licenses
+(would have to ask the authors)
+\begin{itemize}
+  \item \textbf{Blocked now:} Encyclopedic-VQA, InfoSeek and OVEN
+    iNaturalist/Cars/Food rows, all of M3-VQA's \texttt{images.zip},
+    WikiVQABench's 162 untitled images. GLDv2 rows (ReasonVQA, OVEN, InfoSeek,
+    Encyclopedic-VQA landmarks) pass.
+  \item \textbf{Option 1:} any source with a recorded, redistributable licence,
+    author and source URL (CC BY, CC BY-SA, CC0, PD). Commons stays the
+    default.
+  \item \textbf{Option 2:} any source for evaluation, but publish only
+    redistributable images and ship the rest as references.
+  \item Option 1 first, option 2 only if too few items remain.
+\end{itemize}
+
+\section{Dataset on HuggingFace}
+\begin{itemize}
+  \item They have a generous 100GB for private repositories
+  \item Good API that is usable in scripts
+  \item I would use it for storing images, and probably the whole dataset later
+\end{itemize}
+
+\section{For the meeting}
+\begin{enumerate}
+  \item Is the minimal, ID-only gold style acceptable, so the SPINACH and GRASP
+    metrics agree (\dec{d-026}{D-026})?
+    \begin{itemize}
+      \item I think we should keep the minimal style to be inline with the
+        other KGQA datasets, and to avoid the problems you mentioned with the
+        SERVICE not being supported
+    \end{itemize}
+  \item Is rewriting yes/no questions as SELECT instead of ASK acceptable?
+    \begin{itemize}
+      \item I think they could be guessed, and the models then don't
+        demonstrate any knowledge, to a SELECT query feels more correct to test
+        on
+    \end{itemize}
+  \item Is the entity written directly in the triple (no \texttt{BIND})
+    acceptable?
+    \setcounter{enumi}{4}
+  \item Release: should the Hugging Face dataset be public at release
+    (\q{RP-06-dataset-versioning}{RP-06})?
+  \item Licence for the questions and gold queries (image licences stay per
+    file): CC BY-SA, CC0 or other (\q{RP-06-dataset-versioning}{RP-06})?
+  \item Image embedding model: is comparing these five on the pilot and
+    choosing afterwards fine, or should another candidate be included
+    (\q{IX-03-embedding-models}{IX-03})?
+    \begin{itemize}
+      \item Unlikely to be able to run all of them as ablations because I don't
+        know how long will each experiment take
+    \end{itemize}
+  \item Text search for the agent (\q{AG-06-text-search-indexes}{AG-06}): API
+    with cache, GRASP's prebuilt index, or an own index? The API allows only
+    about 0.5 to 1 call per second per IP; search quality is equal.
+  \item Should the agent prototype log rate limits and compare API vs prebuilt
+    index on real agent queries, and is a local QLever (about 500 GB) for a
+    frozen snapshot worth it (\q{DS-04-endpoint-snapshot}{DS-04}), or is live
+    WDQS with dated gold results enough?
+  \item Using GRASP's index (2026-03-30) with live WDQS can desync: new,
+    renamed or merged entities may be missing from the index. Add an acceptance
+    criterion that the gold entity and answer-path entities and properties are
+    findable in the index used, and list the snapshot mismatch as a limitation
+    (\q{AG-06-text-search-indexes}{AG-06},
+    \q{DS-09-generation-pipeline}{DS-09})?
+  \item Image source (\dec{d-005}{D-005},
+    \q{DS-12-query-images-and-leakage}{DS-12}): may a query image come from a
+    non-Commons source with a recorded, redistributable licence (option 1), or
+    should the dataset also use images we cannot redistribute and publish
+    references only (option 2)? Does the licence of the published dataset
+    change if iNaturalist photos (taxonomy questions from ReasonVQA) are
+    included?
+  \item Index image vs query view (\q{DS-12-query-images-and-leakage}{DS-12},
+    \q{IX-04-index-payload}{IX-04}): for a pilot item the entity's P18 shows
+    the building interior, while the query image shows the exterior (item
+      \texttt{reasonvqa-yubileyny-patron-saint}; P18:
+    \url{https://commons.wikimedia.org/wiki/File:Main_arena_in1.JPG}). Retrieval
+    from query to index then looks unfair. What should the rule be: reject such
+    items, allow another Commons file as the index image (deviating from ``one
+    image per entity, the P18'', \dec{d-032}{D-032}), allow several index
+    images per entity, or choose the query image to match the P18 view?
+
+    \begin{figure}[h]
+      \centering
+      \begin{subfigure}[t]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/p18.jpg}
+        \caption*{P18 (index image): \texttt{Main\_arena\_in1.JPG}}
+      \end{subfigure}\hfill
+      \begin{subfigure}[t]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/query.jpg}
+        \caption*{Query image of the item}
+      \end{subfigure}
+    \end{figure}
+\end{enumerate}
+
+\end{document}
