@@ -12,7 +12,7 @@ Markers used below:
 - **[Open: ID]**: an open question; see the file in [`questions/`](questions/README.md).
 - **[Stretch]**: only if time allows.
 
-_Last reviewed: 2026-12-05._
+_Last reviewed: 2026-12-06._
 
 ## TL;DR
 
@@ -147,7 +147,7 @@ Nokia 3310 photo + "In which year was this phone's manufacturer founded?". The p
   distractor images [Decided, [D-006](decisions.md#d-006)].
 - Distractors:
   - Initial idea: entities of the same or a closely related category [Tentative].
-  - Strategy: [Open: [IX-01](questions/IX-01-distractor-strategy.md)]. Amount: [Open: [IX-02](questions/IX-02-distractor-count.md)].
+  - Strategy: [Open: [IX-01](questions/IX-01-distractor-strategy.md)]. Amount: [Open: [IX-02](questions/IX-02-distractor-count.md)]. The Pakistan tower pilot raised a concern that candidates may lack visual hard negatives, while Commons downloads are slow; a retrieval and download-cost measurement is proposed in [DS-16](questions/DS-16-pilot-round.md), not yet run.
 - Embedding model: CLIP ViT-B/32 as in the POC is the working default [Tentative]. Five candidates (CLIP ViT-B/32, CLIP ViT-L/14, SigLIP 2, DINOv3, EmbeddingGemma 2) are compared on the pilot items and the model is chosen afterwards [Open: [IX-03](questions/IX-03-embedding-models.md)].
 - Payload per entity: the QID and the English label are stored; the tool configuration decides whether the label is returned (possible ablation); the description is never stored [Decided, [D-032](decisions.md#d-032)]. One image per entity (P18); several images per entity is a limitation and discussion point.
 

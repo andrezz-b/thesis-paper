@@ -36,7 +36,7 @@ It is not part of this question.
 - Try to make some **[DS-07](DS-07-related-entity-images.md) examples** (image shows an entity other than the subject of the question) to see whether they are possible.
 - Cover **all datasets that have a data card** in `dataset/exploration/`: ReasonVQA, InfoSeek, RETINA, WikiVQABench, M3-VQA (plus own ideas, `manual`).
 
-State so far: one item, `m3vqa-hever-castle-county` (used for the metric runs
+State as of 2026-12-05: one item, `m3vqa-hever-castle-county` (used for the metric runs
 ([LIT-03](LIT-03-kgqa-metrics.md), [DS-15](DS-15-gold-query-style.md)), gold style
 ([D-026](../decisions.md#d-026)) and the payload check ([IX-04](IX-04-index-payload.md))).
 Pilot endpoint: live WDQS with frozen results ([D-031](../decisions.md#d-031)).
@@ -56,9 +56,32 @@ What other questions expect from the pilot:
 | [DS-04](DS-04-endpoint-snapshot.md), [DS-08](DS-08-gold-answers.md) | Endpoint stability, freezing problems |
 | [DS-09](DS-09-generation-pipeline.md), [RP-04](RP-04-repo-structure.md) | The pipeline that builds the whole dataset is finalised after the pilot ([D-029](../decisions.md#d-029)) |
 
+**Proposed grounding measurement (2026-12-06; assistant suggestion, not decided):**
+The Pakistan tower item raised a concern that the candidates may contain few visual
+hard negatives, making grounding too easy ([IX-01](IX-01-distractor-strategy.md)); the item has not yet been measured
+here. Try the following on the tower and several other entity types:
+
+1. Build a modest shared pilot index with gold entities, same/related-class candidates
+   and a small set of manually checked visually similar entities. Deduplicate entities and images;
+   check that negative images really depict other entities.
+2. For each query, record the gold entity's rank and aggregate Recall@1 and Recall@5;
+   inspect the closest wrong entities, near-duplicate gold/query pairs and incompatible
+   views. Report grounding separately from final answer accuracy.
+3. Compare nested pools for the same queries and model: gold entities only, then add
+   class-based candidates, then checked visually similar entities. Record pool sizes and composition,
+   including any overlap, to see whether additions change ranks rather than just counts.
+   Compare embedding models on the same pools ([IX-03](IX-03-embedding-models.md)).
+4. Log candidates found, downloads, failures, retained candidates and elapsed time;
+   shortlisting using class, graph or text before image download may reduce cost ([IX-02](IX-02-distractor-count.md)).
+5. Use pilot/development observations to propose a policy, then freeze index membership
+   and selection before final test evaluation. If mining visual neighbours, prefer an
+   independent pool or the index image rather than repeatedly tuning on test query
+   images; document model and selection bias. A high score is not proof of a shortcut,
+   nor is a low score proof of useful difficulty.
+
 Gaps and open points (assistant observations, not decided):
 
-- With 1 of about 30 items done, the [IX-03](IX-03-embedding-models.md) comparison and the distractor questions need the items first; the model choice only means something once enough pilot items exist.
+- With 1 of about 30 items done as of 2026-12-05, the [IX-03](IX-03-embedding-models.md) comparison and the distractor questions need more items; the model choice only means something once enough pilot items exist.
 - Coverage of five datasets with about 30 items is about 6 per dataset (more if `manual` is included); a per-dataset or per-hop target is not defined.
 - The pilot round (2026-12-14 to 2026-12-22) is 8 days at the user's part-time capacity; whether 30 items fit is not estimated (the first item took 20 minutes of curation).
 - No end criterion: what counts as "pilot done", and which questions are resolved afterwards.
