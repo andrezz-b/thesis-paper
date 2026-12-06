@@ -170,6 +170,22 @@ answer-path entities and properties findable in the index used) and a limitation
 endpoint errors and rate limits, runs the prebuilt index in parallel on each search and logs
 mismatches, with observability added to the loop ([AG-04](../questions/AG-04-gemma-hpc.md)).
 
+## Query image source (D-005, DS-12)
+
+Not decided. D-005 bundles three rules: query images come from Commons only, the query
+image differs from the index image, and licences are followed with attribution. Only the
+first blocks the seed datasets (details and consequences in [DS-12](../questions/DS-12-query-images-and-leakage.md)).
+
+- **Blocked now:** Encyclopedic-VQA, InfoSeek and OVEN iNaturalist/Cars/Food rows, all of
+  M3-VQA's `images.zip`, WikiVQABench's 162 untitled images. GLDv2 rows (ReasonVQA, OVEN,
+  InfoSeek, Encyclopedic-VQA landmarks) pass.
+- **Option 1:** any source with a recorded, redistributable licence, author and source URL
+  (CC BY, CC BY-SA, CC0, PD). Commons stays the default.
+- **Option 2:** any source for evaluation, but publish only redistributable images and ship
+  the rest as references.
+- Kept in both: query image differs from the index image, no near-duplicate (AC-09).
+- Assistant leaning, not decided: option 1 first, option 2 only if too few items remain.
+
 ## For the meeting
 
 1. Is the minimal, ID-only gold style (D-026) acceptable, so the two metrics agree?
@@ -188,4 +204,7 @@ mismatches, with observability added to the loop ([AG-04](../questions/AG-04-gem
     entities may be missing from the index. Add an acceptance criterion that the gold entity
     and answer-path entities and properties are findable in the index used, and list the
     snapshot mismatch as a limitation (AG-06, DS-09)?
-
+11. Query images (D-005, DS-12): may a query image come from a non-Commons source with a
+    recorded, redistributable licence (option 1), or should the dataset also use images we
+    cannot redistribute and publish references only (option 2)? Does the licence of the
+    published dataset change if iNaturalist photos are included?
