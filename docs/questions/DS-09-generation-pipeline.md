@@ -68,6 +68,9 @@ Determines dataset quality and how many questions can be produced before the dea
 - 2026-11-28: WikiVQABench generates candidates with Granite-3.3-8B from the caption and verbalised Wikidata triples and has annotators approve, reject or revise; 14.5% accepted (§3.3, §3.5). Its criteria (factual correctness, visual-text consistency, knowledge necessity) are only three checks without guidelines or agreement figures. User: cite it as support for the human-curated approach and reinforce our own criteria with it; do not adopt. Multiple choice is discarded. Source: [WikiVQABench note](../literature/shbita2026wikivqabench.md).
 
 - 2026-12-05 (user, not decided): possible new acceptance criterion: the gold entity and the entities and properties on the answer path must be findable by label in the text search index the agent uses. Reason: with GRASP's prebuilt index (2026-03-30) and live WDQS the two can be out of step, so an item could fail because the entity is not in the index. Would be added to `dataset/PROTOCOL.md` through the `curation-protocol` skill only after the search option is chosen. Details: [AG-06](AG-06-text-search-indexes.md).
+- 2026-12-09: new acceptance criterion agreed in principle with the supervisor: the gold entity and the answer-path entities and properties are findable in the text search index used by the agent (GRASP prebuilt index, 2026-03-30), re-run if the index or snapshot changes ([D-035](../decisions.md#d-035), [AG-06](AG-06-text-search-indexes.md)). Not yet in the protocol (needs the `curation-protocol` skill: new AC, version bump). Open: rank threshold k and what happens to items that fail (reject or flag).
+- 2026-12-14 (user): the findability criterion uses top 10 ([D-035](../decisions.md#d-035)). Open: reject or flag a failing item.
+- 2026-12-14 (user): an item that fails the findability check is flagged, not rejected ([D-035](../decisions.md#d-035)).
 
 ## Resolution
 

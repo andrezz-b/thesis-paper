@@ -49,7 +49,7 @@ files).
 
 ## <a id="d-005"></a>D-005 (2026-10-29): Query images come from Wikimedia Commons
 
-- **Status:** decided
+- **Status:** superseded in part by [D-034](#d-034) (the Commons-only rule; the "different photo" and licence/attribution rules stay)
 - **Decision:** Query images are Commons photos of the same entity, different from
   the image stored in the index. Commons licensing is followed; attributions are
   generated and published with the dataset.
@@ -358,10 +358,74 @@ files).
 
 ## <a id="d-032"></a>D-032 (2026-12-05): The index stores QID and English label; the tool config decides what is returned
 
-- **Status:** decided
+- **Status:** decided (the "P18 file" part is amended by [D-036](#d-036), tentative)
 - **Decision:**
   - The image index stores the QID and the English label per entity. The tool configuration decides whether the label is returned to the agent (QID only vs QID + label); this is a possible ablation. With the label stored, returning it needs no extra SPARQL query.
   - Descriptions are never stored or returned (they can contain the answer, e.g. Hever Castle: "in Hever, Kent, England").
   - One image per entity (the P18 file). Several images per entity is a limitation and discussion point.
 - **Rationale:** User decision. The pilot `distractors.json` already carries the label per distractor. Checked on Q1132683 on live WDQS, 2026-12-05. (Wording corrected in place with the user's permission.)
 - **Related:** [IX-04](questions/IX-04-index-payload.md), [AG-02](questions/AG-02-tool-set.md), [EV-03](questions/EV-03-ablations.md)
+
+## <a id="d-033"></a>D-033 (2026-12-14): The dataset need not be public; questions and gold queries under CC BY
+
+- **Status:** decided (user confirmation 2026-12-14)
+- **Decision:**
+  - The released dataset does not have to be public, but should preferably be redistributable.
+  - The Hugging Face dataset stays private for now.
+  - Licence for the questions and gold queries: CC BY 4.0 (Creative Commons Attribution: anyone may reuse and adapt the data, including commercially, if they credit the authors). Images keep their existing per-file licences, recorded in the attribution files.
+- **Rationale:** Supervisor meeting 2026-12-09 (as reported by the user): public release is not required, the licence does not matter much and most papers use CC BY. The user confirmed CC BY for questions and queries on 2026-12-14.
+- **Related:** [RP-06](questions/RP-06-dataset-versioning.md), [D-029](#d-029), [D-034](#d-034)
+
+## <a id="d-034"></a>D-034 (2026-12-14): Query images may come from other sources with a redistributable licence
+
+- **Status:** decided
+- **Decision:**
+  - Option 1 first: a query image may come from any source (not only Commons) if its licence is recorded and redistributable (CC BY, CC BY-SA, CC0, public domain), together with author and source URL. Commons stays the default.
+  - Option 2 (any source for evaluation, publish only redistributable images and ship the rest as references) is used only if too few items remain under option 1.
+  - The query image still differs from the index image, and attribution is still recorded.
+- **Rationale:** Supervisor meeting 2026-12-09 (as reported by the user). Commons-only blocked Encyclopedic-VQA, InfoSeek, OVEN (iNaturalist, Cars, Food), M3-VQA and WikiVQABench rows (see [DS-12](questions/DS-12-query-images-and-leakage.md)). Supersedes the Commons-only part of [D-005](#d-005).
+- **Related:** [DS-12](questions/DS-12-query-images-and-leakage.md), [RP-06](questions/RP-06-dataset-versioning.md), [D-005](#d-005)
+
+## <a id="d-035"></a>D-035 (2026-12-14): Text search: API with permanent cache or GRASP's prebuilt index; no local QLever
+
+- **Status:** tentative
+- **Decision:**
+  - No local QLever (the full Wikidata index, about 500 GB, is too large for the user's machine).
+  - The agent prototype tries the Wikidata search API behind a permanent cache (supervisor suggestion). If that does not work out, it uses GRASP's prebuilt index (2026-03-30) and the dataset construction adds checks that the gold entity and the answer-path entities and properties are findable in the index.
+  - The snapshot mismatch between the index and live WDQS is listed as a limitation in the thesis. The cache warm-up (the scored run needs a filled cache, the agent is not deterministic so cache misses remain) is listed as a further limitation (user, 2026-12-14).
+  - Findable means the gold entity and the answer-path entities and properties are found in the top 10 results of the index used (user, 2026-12-14). A failing item is flagged, not rejected (user, 2026-12-14).
+  - The prototype logs cache hits and misses, rate-limit events and index mismatches, and these are kept as run diagnostics, summarised per experiment, not as reported metrics (user, 2026-12-14).
+- **Rationale:** Supervisor meeting 2026-12-09 (as reported by the user): the cache and the findability checks are fine. Tentative because the choice between the two options depends on the prototype.
+- **Related:** [AG-06](questions/AG-06-text-search-indexes.md), [DS-04](questions/DS-04-endpoint-snapshot.md), [DS-09](questions/DS-09-generation-pipeline.md), [D-031](#d-031)
+
+## <a id="d-036"></a>D-036 (2026-12-14): An alternative Commons image may be the index image when the P18 does not fit; tracked in item fields
+
+- **Status:** tentative
+- **Decision:**
+  - When the entity's P18 shows a different view than the query image, the item may use another Commons image as the index image for now. It stays one index image per entity.
+  - Each such item records why the P18 was not used and a link to the alternative image, in two fields (working names, user left naming to the assistant: `p18_override_reason` and `index_image_alt`; to be finalised in the item schema).
+  - The user alone decides whether the P18 is different enough (manual acceptance criterion, no similarity threshold).
+  - Candidate alternative images are searched with the Commons Query Service (supervisor suggestion; needs an account, programmatic access is unofficial) rather than the Wikidata Commons-category route, which can return unrelated images.
+- **Rationale:** Supervisor meeting 2026-12-09 and the user's plan. Amends the "P18 file" part of [D-032](#d-032). Tentative: field names, the Commons Query Service access and the review rule for "same view" are not settled.
+- **Related:** [DS-12](questions/DS-12-query-images-and-leakage.md), [IX-04](questions/IX-04-index-payload.md), [D-032](#d-032)
+
+## <a id="d-037"></a>D-037 (2026-12-14): Embedding model: several if time allows, otherwise CLIP ViT-L/14
+
+- **Status:** tentative
+- **Decision:** The agent prototype tries several image embedding models if time allows; otherwise it uses CLIP ViT-L/14, the default in the literature (OVEN, M3-VQA). CLIP ViT-B/32 is no longer the fallback.
+- **Rationale:** Supervisor meeting 2026-12-09 (as reported by the user); the experiment duration is unknown.
+- **Related:** [IX-03](questions/IX-03-embedding-models.md), [DS-16](questions/DS-16-pilot-round.md)
+
+## <a id="d-038"></a>D-038 (2026-12-14): Gold queries are re-run and frozen for the whole test set before the agent runs
+
+- **Status:** decided (user confirmation 2026-12-14)
+- **Decision:** Before the agent is evaluated, all gold queries of the test set are re-run on the live WDQS in one pass and the results are frozen (timestamp and endpoint recorded). The agent is then run on the test set and scored against these frozen results.
+- **Rationale:** User plan 2026-12-14; this is what "live WDQS with dated, frozen gold results" ([D-031](#d-031)) means in practice. Not yet discussed with the supervisor.
+- **Related:** [DS-04](questions/DS-04-endpoint-snapshot.md), [DS-08](questions/DS-08-gold-answers.md), [D-031](#d-031)
+
+## <a id="d-039"></a>D-039 (2026-12-14): Images from the iNaturalist 2021 competition dataset are excluded
+
+- **Status:** decided
+- **Decision:** Query images that come from the iNaturalist 2021 competition dataset (e.g. the species rows of Encyclopedic-VQA) are not used while the terms forbid redistributing the dataset images; they would only be usable under option 2 of [D-034](#d-034) (publish references only), if too few items remain.
+- **Rationale:** User decision 2026-12-14. The dataset terms (visipedia/inat_comp 2021 README, read 2026-12-14): follow the iNaturalist terms of service, use only for non-commercial research and educational purposes, and "You will NOT distribute the dataset images". Per-photo licences on iNaturalist itself are separate (default CC BY-NC; CC0 and CC BY are possible); photos fetched directly under such a licence are not covered by this decision and are an open question.
+- **Related:** [D-034](#d-034), [DS-12](questions/DS-12-query-images-and-leakage.md), [RP-06](questions/RP-06-dataset-versioning.md)

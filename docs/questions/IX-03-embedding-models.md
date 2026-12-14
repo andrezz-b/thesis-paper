@@ -38,6 +38,7 @@ index-based agent configurations.
   5. EmbeddingGemma 2 (`google/embeddinggemma-2`, Apache-2.0, text+image about 440M params, 768d, MIEB-lite 65.67 and MMEB v2 Image 57.28 per its model card; needs bf16/fp32). General multimodal model, no instance-level image retrieval result reported, no CLIP/SigLIP comparison on the same benchmarks found. Not verified beyond the model card.
   Out of scope for now: Jina-CLIP/Jina v4-v5 and Qwen3-VL-Embedding (heavy or text-focused).
   Evaluation plan: top-k recall of the entity's index image for each pilot query image, same distractors for all models (depends on [IX-01](IX-01-distractor-strategy.md), [IX-02](IX-02-distractor-count.md)). Model sizes and numbers from other benchmarks are not directly comparable to our small index.
+- 2026-12-09 (supervisor meeting, as reported by the user): try several models with the agent prototype if time allows; otherwise use CLIP ViT-L/14, the literature default [Tentative, [D-037](../decisions.md#d-037)]. This replaces CLIP ViT-B/32 as the fallback default. The user expects not to be able to run all five as ablations (unknown experiment duration); the pilot top-k recall comparison is a cheap way to narrow the candidates.
 
 ## Resolution
 

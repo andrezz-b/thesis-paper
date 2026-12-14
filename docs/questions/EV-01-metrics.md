@@ -36,6 +36,8 @@ Defines how results are compared with the literature and across configurations.
 - 2026-11-08: OVEN reports human performance with search tools as a reference: 77.7% harmonic-mean accuracy on 100 examples, about 254 s per example (§5.2, Table 2). Source: [OVEN note](../literature/hu2023open.md).
 - 2026-11-22: H2 is to be stated on grounding accuracy (user, [Tentative]; see [FR-01](FR-01-research-questions.md)), so grounding accuracy split by entity popularity is needed as a reported metric.
 - 2026-12-04: Ran SPINACH's and GRASP's scorers on the pilot item ([LIT-03](LIT-03-kgqa-metrics.md)). User agrees with SPINACH's `f1` / EM as the answer metric (not a decision yet; secondary metrics still open). Reason, assistant reading: it counts a wrong or duplicate row as both a false positive and a false negative, and scores every ASK/SELECT mix 0, while GRASP is more lenient on both. It needs a guard for an empty gold result (0/0 assertion), which gold results must not be anyway.
+- 2026-12-14 (user): the agent prototype should report cache hits and misses (text-search cache), rate-limit events and index mismatches, next to the task metrics; whether these belong to the reported metrics or to run diagnostics is not decided ([AG-06](AG-06-text-search-indexes.md)).
+- 2026-12-14 (user): cache hits and misses, rate-limit events and index mismatches are run diagnostics, not reported metrics; they are summarised per experiment and used as evidence for the cache warm-up and snapshot limitations ([D-035](../decisions.md#d-035), [AG-06](AG-06-text-search-indexes.md)).
 
 ## Resolution
 

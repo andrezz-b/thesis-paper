@@ -12,7 +12,7 @@ Markers used below:
 - **[Open: ID]**: an open question; see the file in [`questions/`](questions/README.md).
 - **[Stretch]**: only if time allows.
 
-_Last reviewed: 2026-12-06._
+_Last reviewed: 2026-12-14._
 
 ## TL;DR
 
@@ -112,7 +112,7 @@ Nokia 3310 photo + "In which year was this phone's manufacturer founded?". The p
 - Knowledge graph: Wikidata [Decided, [D-003](decisions.md#d-003)].
   - Which domains or classes ("well connected"): [Open: [DS-02](questions/DS-02-wikidata-subset.md)]. The main criterion is
     available hop paths; image coverage (P18) is secondary [Tentative].
-  - Endpoint and snapshot (WDQS, QLever, dump): pilot on live WDQS with frozen results [Tentative, [D-031](decisions.md#d-031)]; final choice [Open: [DS-04](questions/DS-04-endpoint-snapshot.md)].
+  - Endpoint and snapshot (WDQS, QLever, dump): pilot on live WDQS with frozen results [Tentative, [D-031](decisions.md#d-031)]; gold queries re-run and frozen for the whole test set before the agent runs [Decided, [D-038](decisions.md#d-038)]; no local QLever [Tentative, [D-035](decisions.md#d-035)]; final choice [Open: [DS-04](questions/DS-04-endpoint-snapshot.md)].
   - Maximum hop depth: [Open: [DS-03](questions/DS-03-hop-depth.md)].
 - Question types:
   - Initial ideas: single-hop ("first order"), multi-hop, comparison, yes/no, list,
@@ -131,14 +131,14 @@ Nokia 3310 photo + "In which year was this phone's manufacturer founded?". The p
   - Size: depends on progress [Open: [DS-10](questions/DS-10-dataset-size.md)].
 - Query images:
   - Wikimedia Commons photos of the same entity, different from the image in the
-    index; Commons licences are followed and attributions generated [Decided, [D-005](decisions.md#d-005)].
+    index; Commons licences are followed and attributions generated [Decided, [D-005](decisions.md#d-005)]; non-Commons sources with a recorded redistributable licence are allowed, Commons stays default [Decided, [D-034](decisions.md#d-034)]; iNaturalist 2021 competition images excluded [Decided, [D-039](decisions.md#d-039)]; an alternative Commons index image is allowed when the P18 shows another view, tracked in item fields [Tentative, [D-036](decisions.md#d-036)].
   - Selection and leakage rules: [Open: [DS-12](questions/DS-12-query-images-and-leakage.md)].
 - Image files: all images are 960 px Commons thumbnails (original if narrower), the
   same for query, index and distractor images [Decided, [D-022](decisions.md#d-022)]. Query and
   index images are kept in the item folders in git; distractor images in a shared store
   mirrored to a private Hugging Face dataset repo [Decided, [D-023](decisions.md#d-023)].
 - Splits: dev + test, no train [Decided, [D-008](decisions.md#d-008)]. Proportions: [Open: [DS-11](questions/DS-11-split-proportions.md)].
-- Release: the full dataset on Hugging Face, built by a pipeline finalised after the pilot (questions, gold queries, query and index images, attributions) [Decided, [D-029](decisions.md#d-029)]; for now Hugging Face only stores distractor images ([D-023](decisions.md#d-023)); code in a public repository ([D-011](decisions.md#d-011), superseded in part). Versions: Hugging Face revisions and tags [Decided, [D-030](decisions.md#d-030)]. Visibility and licence: [Open: [RP-06](questions/RP-06-dataset-versioning.md)], on the 2026-12-09 meeting agenda.
+- Release: the full dataset on Hugging Face, built by a pipeline finalised after the pilot (questions, gold queries, query and index images, attributions) [Decided, [D-029](decisions.md#d-029)]; for now Hugging Face only stores distractor images ([D-023](decisions.md#d-023)); code in a public repository ([D-011](decisions.md#d-011), superseded in part). Versions: Hugging Face revisions and tags [Decided, [D-030](decisions.md#d-030)]. Public release not required, redistributable preferred; questions and gold queries CC BY 4.0 [Tentative, [D-033](decisions.md#d-033)]; remaining: [Open: [RP-06](questions/RP-06-dataset-versioning.md)].
 
 ## Image index
 
@@ -148,7 +148,7 @@ Nokia 3310 photo + "In which year was this phone's manufacturer founded?". The p
 - Distractors:
   - Initial idea: entities of the same or a closely related category [Tentative].
   - Strategy: [Open: [IX-01](questions/IX-01-distractor-strategy.md)]. Amount: [Open: [IX-02](questions/IX-02-distractor-count.md)]. The Pakistan tower pilot raised a concern that candidates may lack visual hard negatives, while Commons downloads are slow; a retrieval and download-cost measurement is proposed in [DS-16](questions/DS-16-pilot-round.md), not yet run.
-- Embedding model: CLIP ViT-B/32 as in the POC is the working default [Tentative]. Five candidates (CLIP ViT-B/32, CLIP ViT-L/14, SigLIP 2, DINOv3, EmbeddingGemma 2) are compared on the pilot items and the model is chosen afterwards [Open: [IX-03](questions/IX-03-embedding-models.md)].
+- Embedding model: several models if time allows, otherwise CLIP ViT-L/14 [Tentative, [D-037](decisions.md#d-037)]. Five candidates (CLIP ViT-B/32, CLIP ViT-L/14, SigLIP 2, DINOv3, EmbeddingGemma 2) are compared on the pilot items and the model is chosen afterwards [Open: [IX-03](questions/IX-03-embedding-models.md)].
 - Payload per entity: the QID and the English label are stored; the tool configuration decides whether the label is returned (possible ablation); the description is never stored [Decided, [D-032](decisions.md#d-032)]. One image per entity (P18); several images per entity is a limitation and discussion point.
 
 ## Agent
@@ -159,7 +159,7 @@ Nokia 3310 photo + "In which year was this phone's manufacturer founded?". The p
   - Exact tool set: [Open: [AG-02](questions/AG-02-tool-set.md)]. Inspiration: SPINACH, GRASP, KGVoyager.
     Leaning: SPINACH's Wikidata tools plus the image-index search as one more tool in the
     same loop, and a high-level zero-shot prompt like SPINACH's [Tentative].
-- Entity and property text search indexes (reuse SPINACH/GRASP's or build locally): [Open: [AG-06](questions/AG-06-text-search-indexes.md)].
+- Entity and property text search: Wikidata API with a permanent cache, else GRASP's prebuilt index plus a findability acceptance criterion; findable = top 10; snapshot mismatch and cache warm-up listed as limitations; cache hits and misses logged [Tentative, [D-035](decisions.md#d-035)]; remaining: [Open: [AG-06](questions/AG-06-text-search-indexes.md)].
 - The tools are specific to Wikidata [Decided, [D-003](decisions.md#d-003)].
 - Own implementation vs. building on GRASP: [Open: [AG-01](questions/AG-01-own-agent-vs-grasp.md)]. Leaning towards an own
   implementation, to learn more.
